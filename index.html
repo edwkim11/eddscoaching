@@ -125,7 +125,7 @@ footer a{color:#fff;font-weight:600}
 .rt button{background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;border:2px solid var(--line);text-align:left;cursor:pointer;font-family:Barlow,sans-serif;min-height:44px}
 .rt button[aria-pressed=true]{border-color:var(--blue2);background:var(--blue2);color:#fff}
 .rt button[aria-pressed=true] big,.rt button[aria-pressed=true] span{color:#fff}
-.gobox{display:flex;flex-direction:column;gap:4px;max-width:340px}.gonote{font-size:13px;line-height:1.3;opacity:.85}.ploc{margin-top:12px}.me{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}.me label{display:block}.me .full{grid-column:1/-1}.me input,.me select,.me textarea{width:100%;min-height:48px;font:16px Barlow,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}.me textarea{min-height:84px;resize:vertical}.me input:focus,.me select:focus,.me textarea:focus{outline:none;border-color:var(--blue2)}.req{color:var(--blue2)}.ploc input{width:100%;min-height:48px;font:16px Barlow,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.sent{margin-top:20px;padding:18px;border-radius:16px;background:var(--bg);border:2px solid var(--blue2)}.sent h3{margin:0 0 6px}.gobox{display:flex;flex-direction:column;gap:4px;max-width:340px}.gonote{font-size:13px;line-height:1.3;opacity:.85}.ploc{margin-top:12px}.me{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}.me label{display:block}.me .full{grid-column:1/-1}.me input,.me select,.me textarea{width:100%;min-height:48px;font:16px Barlow,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}.me textarea{min-height:84px;resize:vertical}.me input:focus,.me select:focus,.me textarea:focus{outline:none;border-color:var(--blue2)}.req{color:var(--blue2)}.ploc input{width:100%;min-height:48px;font:16px Barlow,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .rt b{display:block;font:800 22px "Barlow Condensed"}
 .rt big{font:800 30px "Barlow Condensed";color:var(--blue2)}
 .rt span{display:block;color:var(--mute);font-size:14px}
@@ -284,13 +284,13 @@ footer a{color:#fff;font-weight:600}
       <label class="full">Backup times that also work (optional)<textarea id="f-backup" placeholder="In case your first pick gets taken"></textarea></label>
     </div></div>
     <p class="alt">None of these work? <a id="flex2" href="#">Request a different time</a> and I'll work something out.</p>
-    <div id="details" hidden><h3 style="margin:28px 0 4px">Review and send</h3><p style="margin:0 0 8px">Everything is filled in from above. Fix anything that's off, then tap <b>Send lesson request</b>.</p><iframe id="tf" title="Lesson request form" loading="lazy" width="100%" height="900" frameborder="0" style="border:0;min-height:600px"></iframe></div>
+    <div id="sent" class="sent" hidden role="status"></div><input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
     <p class="note">Weekly packages are a minimum of 3 sessions at the same time each week. Court fees and facility membership depend on location.</p>
   </div>
 </section>
 <div class="bar"><div class="wrap">
   <div class="sum"><b id="s-main">Pick a day and time</b><span id="s-sub">90-minute single session · $180</span></div>
-  <div class="gobox"><a class="btn b" id="go" aria-disabled="true" href="#">Review and send</a><small class="gonote">Your request form opens below. Check it, then tap Send.</small></div>
+  <div class="gobox"><a class="btn b" id="go" aria-disabled="true" href="#">Review and send</a><small class="gonote">Sends straight to Coach Eddie. You'll get a text to confirm.</small></div>
 </div></div>
 </main>
 
@@ -408,16 +408,26 @@ const seg=(id,key,cast)=>$(id).addEventListener('click',e=>{const b=e.target.clo
  $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
 seg('o-type','type',String);
 $('rt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.grp=+b.dataset.v;render();});
-const links=()=>{const g=$('go'),ok=!!st.slot&&ready();g.href=ok?url(st.slot):'#';g.setAttribute('aria-disabled',!ok);g.textContent=!st.slot?'Pick a time first':ok?'Review and send':'Add your details below';$('flex1').href=$('flex2').href=url(null);};
+const links=()=>{const g=$('go'),ok=!!st.slot&&ready();g.href=ok?url(st.slot):'#';g.setAttribute('aria-disabled',!ok);g.textContent=!st.slot?'Pick a time first':ok?'Send request':'Add your details below';$('flex1').href=$('flex2').href=url(null);};
 const KEEP=['f-name','f-phone','f-email','f-level','f-goals'],SK='coachEddieMe';
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(Object.fromEntries(KEEP.map(id=>[id,$(id).value]))))}catch(e){}};
 try{const m=JSON.parse(localStorage.getItem(SK)||'null');if(m){KEEP.forEach(id=>{if(typeof m[id]==='string')$(id).value=m[id]});if(m['f-name'])$('back').hidden=false,$('back-n').textContent=m['f-name'].split(' ')[0];}}catch(e){}
 $('forget').addEventListener('click',e=>{e.preventDefault();try{localStorage.removeItem(SK)}catch(x){}KEEP.forEach(id=>$(id).value='');$('back').hidden=true;links();});
 $('cloc').addEventListener('input',links);$('me').addEventListener('input',()=>{save();links()});$('me').addEventListener('change',()=>{save();links()});seg('o-len','len',Number);seg('o-loc','loc',String);
-const EMB='https://tally.so/embed/kbYZGJ?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&';
-const openForm=(slot)=>{const u=url(slot);$('tf').src=EMB+u.split('?')[1];$('details').hidden=false;$('details').scrollIntoView({behavior:'smooth'});};
-$('go').addEventListener('click',e=>{e.preventDefault();if($('go').getAttribute('aria-disabled')!=='true')openForm(st.slot);});
-['flex1','flex2'].forEach(id=>$(id).addEventListener('click',e=>{e.preventDefault();openForm(null);}));
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxC-oXCh22J0ADQmISv4GF13o49YQZ5wW9TmUcarj_2_4ArzBVldnO_GtR5LKQQdsOV/exec';
+const pick=(slot)=>Object.fromEntries(new URLSearchParams(url(slot).split('?')[1]));
+const done=(d)=>{const el=$('sent');el.innerHTML=`<h3>Request sent!</h3><p>Thanks ${d.name.split(' ')[0]}. I got your request${d.slot?' for <b>'+d.slot+'</b>':''}. I'll text you at ${d.phone} to confirm, usually within 24 hours. Your spot isn't final until I confirm.</p>`;el.hidden=false;el.scrollIntoView({behavior:'smooth',block:'center'});};
+let busy=false;
+const send=async(slot)=>{if(busy)return;const d=pick(slot);d.players=d.group;if($('hp').value)d.website=$('hp').value;
+ const g=$('go');busy=true;const old=g.textContent;g.textContent='Sending…';
+ try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});const j=await r.json();if(!j.ok)throw 0;done(d);g.textContent='Sent ✓';}
+ catch(e){g.textContent=old;alertBox('Something went wrong sending. Please try again, or text me at (224) 288-0118.');}
+ finally{busy=false;}};
+const alertBox=(m)=>{const el=$('sent');el.innerHTML=`<p>${m}</p>`;el.hidden=false;};
+$('go').addEventListener('click',e=>{e.preventDefault();if($('go').getAttribute('aria-disabled')!=='true')send(st.slot);});
+['flex1','flex2'].forEach(id=>$(id).addEventListener('click',e=>{e.preventDefault();
+ if(!ready()||!$('f-backup').value.trim()){alertBox('To request a different time, fill in your details below and list the days and times that work in <b>Backup times</b>, then tap <b>Request a different time</b> again.');$('f-backup').focus();return;}
+ send(null);}));
 
 const visible=()=>slots.filter(s=>s.fit>=st.len&&(st.loc==='Custom'||s.loc===st.loc));
 function render(){
@@ -447,6 +457,5 @@ fetch('slots.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 }).catch(()=>render());
 }
 </script>
-<script src="https://tally.so/widgets/embed.js" async></script>
 </body>
 </html>
