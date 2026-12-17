@@ -192,7 +192,7 @@ footer a{color:#fff;font-weight:600}
       <p>Private lessons, small-group clinics and level-based programs that take you from 3.5 to 5.0 with a clear plan.</p>
       <div class="btns">
         <a class="btn y" href="#book">Request a private lesson <span>see open times</span></a>
-        <a class="btn w" href="#clinics">Join a clinic or group <span>Path to 4.0 · 4.5 · 5.0</span></a>
+        <a class="btn w" href="#clinics">Request a clinic or group session <span>see open clinics</span></a>
         <a class="btn o" href="#programs">Browse the program library <span>FAQs</span></a>
       </div>
     </div>
@@ -241,7 +241,7 @@ footer a{color:#fff;font-weight:600}
     <h2>Where do you want to start?</h2>
     <div class="buckets">
       <a class="bucket" href="#book"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d9f23c" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><h3>Private lessons</h3><p>Pick an open time from my weekly schedule, choose your location and send a request. I'll confirm by text.</p><b>See open times →</b></a>
-      <a class="bucket" href="#clinics"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d9f23c" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/></svg></i><h3>Clinics and group sessions</h3><p>Four-week series grouped by level. Request a spot in the next session near you.</p><b>View clinics →</b></a>
+      <a class="bucket" href="#clinics"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d9f23c" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/></svg></i><h3>Clinics and group sessions</h3><p>Progression programs, drill clinics for all levels and junior clinics for ages 12 to 18. Send a request for yourself or your group.</p><b>Request a clinic or group session →</b></a>
       <a class="bucket" href="#programs"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d9f23c" stroke-width="2.2" stroke-linecap="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg></i><h3>Program library</h3><p>What each program covers, who it's for and how it runs, so you can find the right fit.</p><b>Browse programs →</b></a>
     </div>
   </div>
@@ -310,60 +310,54 @@ footer a{color:#fff;font-weight:600}
 <header class="band sub"><div class="wrap">
   <a class="back" href="#">← Home</a>
   <h1>Clinics and group sessions</h1>
-  <p>Two ways to train in a group: progression programs that build week to week, and drill clinics for any level that you can book once or keep on a weekly schedule with your own group.</p>
+  <p>Progression programs that build week to week, drill clinics for all levels, and junior clinics for ages 12 to 18. Everything here is a request: send your name and number, and I'll plan it out with you.</p>
 </div></header>
 <section class="band">
   <div class="wrap">
     <h2 style="margin-top:0">Progression programs</h2>
     <p style="color:var(--mute);max-width:65ch;margin:0 0 18px">Four-week programs where every session builds on the last. Pick the path for your level and follow it start to finish.</p>
     <div class="grid" id="clin"></div>
-    <p class="note">Sign up solo or with your own group (up to 8 players). Signing up holds your interest; I confirm every spot by text. No series on the calendar yet? Join the list and you'll hear first when dates are set.</p>
+    <div class="panel" id="plist" style="margin-top:20px">
+      <h3 style="margin-top:0">Join the list</h3>
+      <p style="color:var(--mute);margin:0 0 8px">No dates set yet? Leave your name and number and you'll hear first when the next series opens.</p>
+      <span class="lab">Which program?</span>
+      <div class="chips" id="pl-prog"><button type="button" data-v="Path to 4.0" aria-pressed="true">Path to 4.0</button><button type="button" data-v="Path to 4.5" aria-pressed="false">Path to 4.5</button><button type="button" data-v="Path to 5.0" aria-pressed="false">Path to 5.0</button></div>
+      <div id="pl-box"></div>
+    </div>
   </div>
 </section>
 <section class="band" id="drill" style="padding-top:0">
   <div class="wrap">
     <h2>Drill clinics</h2>
-    <p style="color:var(--mute);max-width:65ch;margin:0 0 18px">Open to all levels. A high-rep session that's mostly drills, then finishes with competitive games so you use what you just practiced. Book one for your group as a one-off, or keep a standing weekly time with a set group.</p>
+    <p style="color:var(--mute);max-width:65ch;margin:0 0 18px">Open to all levels. A high-rep session that's mostly drills, then finishes with competitive games so you use what you just practiced. Request one for your group as a one-off, or keep a standing weekly time with a set group. Send a request and I'll set it up with you in a group chat.</p>
     <div class="pd">
       <div>
         <h3 style="margin:0">Typical format (90 minutes)</h3>
         <table class="flow"><thead><tr><th>Min</th><th>Block</th><th>What happens</th></tr></thead><tbody id="dc-flow"></tbody></table>
         <p class="note">About two-thirds of the session is drills. Drill topics are picked for your group's level and goals.</p>
-        <h3 style="margin:24px 0 6px">How payment works</h3>
-        <ul class="learn" style="margin-top:4px">
-          <li><b>Life Time members</b> (at Life Time North Shore): Life Time charges its $30 clinic fee to your member account, and you Zelle me the other $25.</li>
-          <li><b>Non-members</b> and other locations: Zelle me the full $55.</li>
-          <li><b>Groups:</b> each player can pay their own share, or one person can Zelle the whole group's total at once (members' $25 plus non-members' $55).</li>
-        </ul>
-        <p class="note">I'll send Zelle details with your confirmation. Your spot is held once payment comes in.</p>
       </div>
       <aside class="facts" id="dc-facts"></aside>
     </div>
     <div class="panel" style="margin-top:24px">
       <h3 style="margin-top:0">Request a drill clinic</h3>
-      <span class="lab">How are you joining?</span>
-      <div class="chips" id="dc-who"><button type="button" data-v="group" aria-pressed="true">I'm bringing a group (6+)</button><button type="button" data-v="solo" aria-pressed="false">Just me: add me to an open clinic</button></div>
-      <span class="lab" style="margin-top:14px">How often?</span>
-      <div class="chips" id="dc-freq"><button type="button" data-v="One-off" aria-pressed="true">One-off</button><button type="button" data-v="Weekly (same group)" aria-pressed="false">Weekly with a set group</button></div>
-      <span class="lab" style="margin-top:14px">Where?</span>
-      <div class="chips" id="dc-loc"><button type="button" data-v="Life Time North Shore" aria-pressed="true">Life Time North Shore</button><button type="button" data-v="The Picklr Wheaton" aria-pressed="false">Picklr Wheaton</button><button type="button" data-v="Custom location" aria-pressed="false">Somewhere else</button></div>
-      <form class="me" id="dc-form" onsubmit="return false" style="margin-top:16px">
-        <label id="dc-l-size">Group size (including you)<select id="dc-size"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
-        <label id="dc-l-mem">How many are Life Time members?<select id="dc-mem"></select></label>
-        <label id="dc-l-me" hidden>Are you a Life Time member?<select id="dc-me"><option value="no">No</option><option value="yes">Yes</option></select></label>
-        <p class="full note" id="dc-pay" style="margin:0"></p>
-        <label class="full" id="dc-l-names">Everyone else's names <span class="req">*</span><textarea id="dc-names" maxlength="500" placeholder="One per line. Not sure of everyone yet? List who you have."></textarea></label>
-        <label class="full" id="dc-l-custom" hidden>Where would you like to play?<input id="dc-custom" maxlength="120" placeholder="Club or courts"></label>
-        <label class="full">Days and times that work <span class="req">*</span><textarea id="dc-when" maxlength="300" placeholder="e.g. Sundays around noon, or weekday evenings after 5"></textarea></label>
-        <label>Your name <span class="req">*</span><input id="dc-name" autocomplete="name"></label>
-        <label>Mobile <span class="req">*</span><input id="dc-phone" type="tel" autocomplete="tel"></label>
-        <label>Email <span class="req">*</span><input id="dc-email" type="email" autocomplete="email"></label>
-        <label>Level(s) <span class="req">*</span><input id="dc-level" placeholder="e.g. mix of 3.0 to 3.5"></label>
-        <label class="full">What should we work on? <textarea id="dc-notes" maxlength="600" placeholder="Dinks, drops, resets, hands battles, serve and return..."></textarea></label>
-        <input id="dc-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-      </form>
-      <div class="btns"><a class="btn b" href="#" id="dc-go" aria-disabled="true">Add your details</a></div>
-      <div class="sent" id="dc-sent" hidden></div>
+      <div id="dc-box"></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="junior" style="padding-top:0">
+  <div class="wrap">
+    <h2>Junior clinics</h2>
+    <p style="color:var(--mute);max-width:65ch;margin:0 0 18px">For players ages 12 to 18. Same high-rep format as the drill clinics: mostly drills, then competitive games, with parents kept in the loop. Great for a team, a group of friends or siblings.</p>
+    <div class="pd">
+      <div>
+        <h3 style="margin:0">Typical format (90 minutes)</h3>
+        <table class="flow"><thead><tr><th>Min</th><th>Block</th><th>What happens</th></tr></thead><tbody id="jr-flow"></tbody></table>
+      </div>
+      <aside class="facts" id="jr-facts"></aside>
+    </div>
+    <div class="panel" style="margin-top:24px">
+      <h3 style="margin-top:0">Request a junior clinic</h3>
+      <div id="jr-box"></div>
     </div>
   </div>
 </section>
@@ -420,20 +414,7 @@ footer a{color:#fff;font-weight:600}
       <h2 style="margin-top:0">Sign up for <span id="su-name"></span></h2>
       <span class="lab">Which series?</span>
       <div class="series" id="su-series"></div>
-      <span class="lab" style="margin-top:18px">Who's signing up?</span>
-      <div class="chips" id="su-who"><button type="button" data-v="solo" aria-pressed="true">Just me</button><button type="button" data-v="group" aria-pressed="false">Me and my group</button></div>
-      <form class="me" id="su-form" onsubmit="return false" style="margin-top:16px">
-        <label id="su-l-size" hidden>How many in your group (including you)?<select id="su-size"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
-        <label class="full" id="su-l-names" hidden>Everyone else's names <span class="req">*</span><textarea id="su-names" maxlength="400" placeholder="One per line, e.g. Sam Lee, Pat Ortiz"></textarea></label>
-        <label>Your name <span class="req">*</span><input id="su-name-i" autocomplete="name"></label>
-        <label>Mobile <span class="req">*</span><input id="su-phone" type="tel" autocomplete="tel"></label>
-        <label>Email <span class="req">*</span><input id="su-email" type="email" autocomplete="email"></label>
-        <label>Your level (DUPR or self-rated) <span class="req">*</span><input id="su-level" placeholder="e.g. 4.2 DUPR"></label>
-        <label class="full">Anything I should know? <textarea id="su-notes" maxlength="600" placeholder="Goals, schedule limits, who in your group is at what level"></textarea></label>
-        <input id="su-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-      </form>
-      <div class="btns"><a class="btn b" href="#" id="su-go" aria-disabled="true">Add your details</a></div>
-      <div class="sent" id="su-sent" hidden></div>
+      <div id="su-box"></div>
     </div>
   </div>
 </section>
@@ -469,9 +450,9 @@ const progs=[
  ['3.0 to 4.0','Path to 4.0','Build the foundation: consistent drops, a reliable kitchen game and smarter shot selection.','#clinics','Clinic details'],
  ['4.0 to 4.5','Path to 4.5','Handle pace, win the transition zone and start constructing points on purpose.','#p-45','See the program'],
  ['4.5 to 5.0','Path to 5.0','Create and convert advantages, stay solid under pace and control chaotic hands battles.','#p-50','See the program'],
- ['All levels','Drill clinics','High-rep drill sessions that finish with competitive games. $55 per player, 6-player minimum. One-off or weekly with your group.','#drill','See the format'],
+ ['All levels','Drill clinics','High-rep drill sessions that finish with competitive games. All levels. One-off or weekly with your group.','#drill','See the format'],
  ['Group','PB Academy','Ongoing evening training sessions for players who want regular reps and coaching.',T,'Ask about Academy'],
- ['Juniors','Junior training','Fundamentals, footwork and match play for younger players, with parents kept in the loop.',T,'Request info'],
+ ['Ages 12 to 18','Junior clinics','Drill-heavy clinics that finish with competitive games, for players 12 to 18. Parents kept in the loop.','#junior','See the format'],
  ['Competitive','Tournament training','Game plans, pressure reps and match strategy for players getting ready to compete.',T,'Request info'],
  ['Remote','Online coaching and match analysis','Send your match video and get a breakdown of patterns, decisions and what to drill next.',T,'Request info']];
 const ext=h=>h.startsWith('http')?' target="_blank" rel="noopener"':'';
@@ -522,46 +503,59 @@ const serLabel=x=>`${x.prog}: ${x.sessions.map(fmtD).join(', ')}, ${fmtT(x.sessi
 const nextFor=k=>SERIES.filter(x=>x.key===k);
 function renderClin(){
  const card=(k,lvl,n,d)=>{const nx=k?nextFor(k):[];const when=nx.length?`<b>Next series:</b> starts ${fmtD(nx[0].sessions[0])}, ${fmtT(nx[0].sessions[0])} at ${esc(nx[0].loc)}`:'<b>Next series:</b> dates coming soon';
-  const acts=k?`<a href="#p-${k}">See the program →</a><a href="#p-${k}-join">${nx.length?'Sign up':'Join the list'} →</a>`:`<a href="${T}" target="_blank" rel="noopener">Join the list →</a>`;
+  const acts=k?`<a href="#p-${k}">See the program →</a><a href="#p-${k}-join">${nx.length?'Sign up':'Join the list'} →</a>`:`<a href="#plist">Join the list →</a>`;
   return `<div class="prog"><span class="lvl">${lvl}</span><h3>${n}</h3><p>${d}</p><div class="next">${when}</div><span style="color:var(--mute);font-size:14px">${PRFMT} · ${PRSIZE}</span><div class="acts">${acts}</div></div>`};
  $('clin').innerHTML=card(null,'3.5 to 4.0','Path to 4.0','For 3.5 players ready to be a steady 4.0. Drops, dinks, resets and patience.')+
   card('45',PR['45'].lvl,'Path to 4.5','For 4.0 players. Speed-ups, counters, transition defense and point building.')+
   card('50',PR['50'].lvl,'Path to 5.0','For 4.5 players. Advantage play, quality under pace and composure in fast exchanges.');
  $('weeks').innerHTML=['45','50'].map(k=>`<div><small>${PR[k].lvl}</small><b>${PR[k].name}</b><p style="margin:6px 0 0;font-size:15px">${PR[k].weeks.map(w=>w[0]).join(' · ')}</p><a href="#p-${k}" style="color:var(--ball);font-weight:600;display:inline-block;margin-top:8px">Open the program →</a></div>`).join('');
 }
-/* drill clinics */
-const DC_PRICE=55,DC_MIN=6;
-$('dc-flow').innerHTML=[['0-10','Warm-up','Dinks and volleys to get loose, with a focus cue for the day.'],['10-35','Drill block 1','Core skill reps in pairs and fours, from cooperative to live.'],['35-65','Drill block 2','Pressure drills: add a target, a score or a live finish to each rep.'],['65-90','Competitive games','Scored game formats (skinny singles, king of the court, situational starts) that reward the drills you just did.']].map(([a,b,c])=>`<tr><td>${a}</td><td><b>${b}</b></td><td>${c}</td></tr>`).join('');
-$('dc-facts').innerHTML=[['Level','All levels'],['Length','90 minutes'],['Price',`$${DC_PRICE} per player (Life Time members: $${DC_PRICE-30} by Zelle + $30 Life Time fee)`],['Group size',`${DC_MIN}-player minimum ($${DC_PRICE*DC_MIN}+ per session)`],['Schedule','One-off, or weekly with a set group']].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
-const dc={who:'group',freq:'One-off',loc:'Life Time North Shore'};
-const dcSeg=(id,key)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dc[key]=b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));dcLinks();});
-const dcReady=()=>['dc-name','dc-phone','dc-email','dc-level','dc-when'].every(id=>$(id).value.trim())&&/\S+@\S+\.\S+/.test($('dc-email').value)&&$('dc-phone').value.replace(/\D/g,'').length>=10&&(dc.who==='solo'||$('dc-names').value.trim());
-const DC_LT=30,DC_ME=DC_PRICE-DC_LT;
-const dcPay=()=>{const lt=dc.loc==='Life Time North Shore',grp=dc.who==='group',n=grp?+$('dc-size').value:1;
- const m=!lt?0:grp?Math.min(+$('dc-mem').value||0,n):($('dc-me').value==='yes'?1:0),non=n-m;
- return {lt,n,m,non,zelle:m*DC_ME+non*DC_PRICE,ltfee:m*DC_LT};};
-function dcLinks(){const grp=dc.who==='group',lt=dc.loc==='Life Time North Shore';
- $('dc-l-size').hidden=$('dc-l-names').hidden=!grp;$('dc-l-custom').hidden=dc.loc!=='Custom location';
- const n=+$('dc-size').value,cur=Math.min(+$('dc-mem').value||0,n);
- if($('dc-mem').options.length!==n+1)$('dc-mem').innerHTML=Array.from({length:n+1},(_,i)=>`<option ${i===cur?'selected':''}>${i}</option>`).join('');
- $('dc-l-mem').hidden=!(grp&&lt);$('dc-l-me').hidden=!(!grp&&lt);
- const P=dcPay();$('dc-pay').innerHTML=P.lt&&P.m?`Per session: <b>$${P.zelle} by Zelle</b> to me (${P.m} member${P.m>1?'s':''} × $${DC_ME}${P.non?` + ${P.non} non-member${P.non>1?'s':''} × $${DC_PRICE}`:''}), plus Life Time's $${DC_LT} fee on each member's account.`:`Per session: <b>$${P.zelle} by Zelle</b> to me (${P.n} × $${DC_PRICE}).`;
- const ok=dcReady(),g=$('dc-go');g.setAttribute('aria-disabled',!ok);g.textContent=ok?'Send request':'Add your details';}
-dcSeg('dc-who','who');dcSeg('dc-freq','freq');dcSeg('dc-loc','loc');$('dc-form').addEventListener('input',dcLinks);$('dc-form').addEventListener('change',dcLinks);
-let dcBusy=false;
-$('dc-go').addEventListener('click',async e=>{e.preventDefault();if(dcBusy||$('dc-go').getAttribute('aria-disabled')==='true')return;
- let ph=$('dc-phone').value.trim();const dg=ph.replace(/\D/g,'');ph=dg.length===10?'+1'+dg:dg.length===11&&dg[0]==='1'?'+'+dg:ph;
- const names=$('dc-names').value.split(/[\n,]+/).map(t=>t.trim()).filter(Boolean),n=+$('dc-size').value;
- const d={name:$('dc-name').value.trim(),phone:ph,email:$('dc-email').value.trim(),level:$('dc-level').value.trim(),goals:$('dc-notes').value.trim(),
-  type:'Clinic sign-up: Drill clinic ('+dc.freq+')',length:'90 min',slot:'',slot_id:'',location:dc.loc,custom:dc.loc==='Custom location'?$('dc-custom').value.trim():'',
-  players:(dc.who==='group'?`Group of ${n}: me + ${names.join(', ')}`:'Just me (add me to an open drill clinic)')+(()=>{const P=dcPay();return P.lt?` | LT members: ${P.m}, non-members: ${P.non} | Zelle $${P.zelle}/session`+(P.m?` + LT $${DC_LT} fee x${P.m}`:''):` | Zelle $${P.zelle}/session`})(),backup:$('dc-when').value.trim()};
- if($('dc-hp').value)d.website=$('dc-hp').value;
- const g=$('dc-go'),old=g.textContent;dcBusy=true;g.textContent='Sending…';
- try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});const j=await r.json();if(!j.ok)throw 0;
-  $('dc-sent').innerHTML=`<h3>Request sent!</h3><p>Thanks ${esc(d.name.split(' ')[0])}. I got your ${dc.who==='group'?'group drill clinic request':'request to join an open drill clinic'}. I'll text you at ${esc(d.phone)} with a time and court.</p>`;$('dc-sent').hidden=false;g.textContent='Sent ✓';}
- catch(err){g.textContent=old;$('dc-sent').innerHTML='<p>Something went wrong sending. Please try again, or text me at (224) 288-0118.</p>';$('dc-sent').hidden=false;}
- finally{dcBusy=false;}});
-const su={k:null,who:'solo',ser:''};
+/* simple request forms: name, number, group names */
+const FLOW=[['0-10','Warm-up','Dinks and volleys to get loose, with a focus cue for the day.'],['10-35','Drill block 1','Core skill reps in pairs and fours, from cooperative to live.'],['35-65','Drill block 2','Pressure drills: add a target, a score or a live finish to each rep.'],['65-90','Competitive games','Scored game formats (skinny singles, king of the court, situational starts) that reward the drills you just did.']];
+const flowRows=f=>f.map(([a,b,c])=>`<tr><td>${a}</td><td><b>${b}</b></td><td>${c}</td></tr>`).join('');
+const factRows=f=>f.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
+$('dc-flow').innerHTML=$('jr-flow').innerHTML=flowRows(FLOW);
+$('dc-facts').innerHTML=factRows([['Level','All levels'],['Length','90 minutes'],['Price','$55 per player'],['Group size','6-player minimum'],['Schedule','One-off, or weekly with a set group']]);
+$('jr-facts').innerHTML=factRows([['Ages','12 to 18'],['Length','90 minutes'],['Price','$55 per player'],['Group size','6-player minimum'],['Schedule','One-off, or weekly with a set group']]);
+const e164=v=>{const d=v.replace(/\D/g,'');return d.length===10?'+1'+d:d.length===11&&d[0]==='1'?'+'+d:v.trim()};
+function simpleForm(id,cfg){
+ const box=$(id),k=id;box.innerHTML=`
+  <span class="lab">Who are you signing up?</span>
+  <div class="chips" data-r="who"><button type="button" data-v="solo" aria-pressed="${cfg.who!=='group'}">Just me</button><button type="button" data-v="group" aria-pressed="${cfg.who==='group'}">My group</button></div>
+  <p class="note" data-r="gnote" style="margin:8px 0 0">One person signs up for everyone. I'll set up a group chat with the names you list.</p>
+  <form class="me" onsubmit="return false" style="margin-top:12px">
+   <label>${cfg.nameLabel||'Your name'} <span class="req">*</span><input data-r="name" autocomplete="name"></label>
+   <label>Mobile number <span class="req">*</span><input data-r="phone" type="tel" autocomplete="tel"></label>
+   <label class="full" data-r="lnames">Names of everyone in your group <span class="req">*</span><textarea data-r="names" maxlength="500" placeholder="${cfg.namesHint||'One per line, e.g. Sam Lee, Pat Ortiz'}"></textarea></label>
+   <input data-r="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  </form>
+  <div class="btns"><a class="btn b" href="#" data-r="go" aria-disabled="true">Add your name and number</a></div>
+  <div class="sent" data-r="sent" hidden></div>`;
+ const q=r=>box.querySelector(`[data-r="${r}"]`);let who=cfg.who||'solo',busy=false;
+ try{const m=JSON.parse(localStorage.getItem(SK)||'null')||{};if(m['f-name'])q('name').value=m['f-name'];if(m['f-phone'])q('phone').value=m['f-phone'];}catch(e){}
+ const ready=()=>q('name').value.trim()&&q('phone').value.replace(/\D/g,'').length>=10&&(who==='solo'||q('names').value.trim());
+ const upd=()=>{q('lnames').hidden=q('gnote').hidden=who!=='group';const ok=ready(),g=q('go');g.setAttribute('aria-disabled',!ok);
+  g.textContent=ok?(who==='group'?'Send request for my group':'Send request'):(who==='group'?'Add your name, number and group':'Add your name and number');};
+ q('who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.v;q('who').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd();});
+ box.querySelector('form').addEventListener('input',upd);
+ q('go').addEventListener('click',async e=>{e.preventDefault();if(busy||q('go').getAttribute('aria-disabled')==='true')return;
+  const names=q('names').value.split(/[\n,]+/).map(t=>t.trim()).filter(Boolean),x=cfg.extra?cfg.extra():{};
+  const d=Object.assign({name:q('name').value.trim(),phone:e164(q('phone').value),email:'',level:'',goals:'',length:'',slot:'',slot_id:'',location:'',
+   players:who==='group'?`Group of ${names.length+1}: ${q('name').value.trim()} (signing up) + ${names.join(', ')}`:'Just me',backup:''},x);
+  if(q('hp').value)d.website=q('hp').value;
+  const g=q('go'),old=g.textContent;busy=true;g.textContent='Sending…';
+  try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});const j=await r.json();if(!j.ok)throw 0;
+   q('sent').innerHTML=`<h3>Request sent!</h3><p>Thanks ${esc(d.name.split(' ')[0])}. I got your ${who==='group'?'group\'s ':''}request for <b>${esc(x.what||'')}</b>. I'll text you at ${esc(d.phone)} to plan it out${who==='group'?' with your group':''}.</p>`;q('sent').hidden=false;g.textContent='Sent ✓';}
+  catch(err){g.textContent=old;q('sent').innerHTML='<p>Something went wrong sending. Please try again, or text me at (224) 288-0118.</p>';q('sent').hidden=false;}
+  finally{busy=false;}});
+ upd();}
+simpleForm('dc-box',{who:'group',extra:()=>({type:'Clinic request: Drill clinic',what:'a drill clinic'})});
+simpleForm('jr-box',{who:'group',nameLabel:'Your name (parent or player)',namesHint:'Players\' names and ages, one per line, e.g. Sam Lee (14)',extra:()=>({type:'Clinic request: Junior clinic (ages 12-18)',what:'a junior clinic'})});
+let plProg='Path to 4.0';
+$('pl-prog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;plProg=b.dataset.v;$('pl-prog').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+simpleForm('pl-box',{extra:()=>({type:'Clinic list: '+plProg,slot:'Next series (waitlist)',what:plProg+' (next series list)'})});
+const su={k:null,ser:''};
+simpleForm('su-box',{extra:()=>{const P=PR[su.k],x=SERIES.find(z=>z.id===su.ser);return {type:'Clinic sign-up: '+P.name,length:'4 weeks x 90 min',slot:x?serLabel(x):'Next series (waitlist)',location:x?x.loc:'',what:P.name+(x?' (series starting '+fmtD(x.sessions[0])+')':' (next series list)')}}});
 function renderProg(k){
  const P=PR[k];su.k=k;
  $('pd-name').textContent=P.name;$('pd-sum').textContent=P.sum;$('pd-model').textContent=P.model;$('su-name').textContent=P.name;
@@ -575,39 +569,21 @@ function renderProg(k){
  $('pd-jump').href='#p-'+k+'-join';
  const opts=nx.map(x=>[x.id,`Starts ${fmtD(x.sessions[0])}`,`${x.sessions.map(fmtD).join(' · ')} · ${fmtT(x.sessions[0])}${x.endTime?'–'+x.endTime:''} · ${x.loc}`]).concat([['list','Next series (put me on the list)','I\'ll text you as soon as dates are set']]);
  if(!opts.some(o=>o[0]===su.ser))su.ser=opts[0][0];
- $('su-series').innerHTML=opts.map(([id,a,b])=>`<label><input type="radio" name="ser" value="${esc(id)}" ${id===su.ser?'checked':''}><div><b>${esc(a)}</b><span>${esc(b)}</span></div></label>`).join('');
- suLinks();
+ $('su-series').onchange=e=>{su.ser=e.target.value};$('su-series').innerHTML=opts.map(([id,a,b])=>`<label><input type="radio" name="ser" value="${esc(id)}" ${id===su.ser?'checked':''}><div><b>${esc(a)}</b><span>${esc(b)}</span></div></label>`).join('');
+
 }
-const suReady=()=>['su-name-i','su-phone','su-email','su-level'].every(id=>$(id).value.trim())&&/\S+@\S+\.\S+/.test($('su-email').value)&&$('su-phone').value.replace(/\D/g,'').length>=10&&(su.who==='solo'||$('su-names').value.trim());
-function suLinks(){const g=$('su-go'),ok=suReady();g.setAttribute('aria-disabled',!ok);g.textContent=ok?(su.who==='group'?'Sign up my group':'Sign me up'):'Add your details';
- $('su-l-size').hidden=$('su-l-names').hidden=su.who!=='group';}
-$('su-who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;su.who=b.dataset.v;$('su-who').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));suLinks();});
-$('su-series').addEventListener('change',e=>{su.ser=e.target.value;});
-$('su-form').addEventListener('input',suLinks);
-let suBusy=false;
-$('su-go').addEventListener('click',async e=>{e.preventDefault();if(suBusy||$('su-go').getAttribute('aria-disabled')==='true')return;
- const P=PR[su.k],x=SERIES.find(z=>z.id===su.ser);let ph=$('su-phone').value.trim();const dg=ph.replace(/\D/g,'');ph=dg.length===10?'+1'+dg:dg.length===11&&dg[0]==='1'?'+'+dg:ph;
- const names=$('su-names').value.split(/[\n,]+/).map(t=>t.trim()).filter(Boolean);
- const d={name:$('su-name-i').value.trim(),phone:ph,email:$('su-email').value.trim(),level:$('su-level').value.trim(),goals:$('su-notes').value.trim(),
-  type:'Clinic sign-up: '+P.name,length:'4 weeks x 90 min',slot:x?serLabel(x):'Next series (waitlist)',slot_id:'',location:x?x.loc:'',
-  players:su.who==='group'?`Group of ${$('su-size').value}: me + ${names.join(', ')}`:'Just me',backup:'Clinic sign-up (no private lesson time)'};
- if($('su-hp').value)d.website=$('su-hp').value;
- const g=$('su-go'),old=g.textContent;suBusy=true;g.textContent='Sending…';
- try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});const j=await r.json();if(!j.ok)throw 0;
-  $('su-sent').innerHTML=`<h3>You're on the list!</h3><p>Thanks ${esc(d.name.split(' ')[0])}. I got your ${su.who==='group'?'group\'s ':''}sign-up for <b>${esc(P.name)}</b>${x?' (series starting '+fmtD(x.sessions[0])+')':''}. I'll text you at ${esc(d.phone)} to confirm your spot and payment.</p>`;$('su-sent').hidden=false;g.textContent='Sent ✓';}
- catch(err){g.textContent=old;$('su-sent').innerHTML='<p>Something went wrong sending. Please try again, or text me at (224) 288-0118.</p>';$('su-sent').hidden=false;}
- finally{suBusy=false;}});
+
 const qa=[['How much are private lessons?','1:1 is $120 an hour, and each extra player adds $20 an hour (2:1 $140, 3:1 $160, 4:1 $180). Weekly packages save $20 an hour (1:1 $100 up to 4:1 $160) and are bought 3 sessions at a time. Lessons are booked in 90-minute minimums.'],['Can I bring a partner or a small group?','Yes. Choose 2:1, 3:1 or 4:1 when you request. The hourly rate covers the whole group, so splitting it lowers the cost per person.'],['Is my lesson booked when I send a request?','Not yet. I confirm every request by text once I\'ve secured a court, usually within 24 hours.'],['Do I need a membership at the facility?','It depends on the location. I\'ll let you know about any court fee or guest pass when I confirm.'],['What level do I need to be?','Privates are for every level. Clinics are grouped by level, so use the intake form if you\'re not sure which fits.']];
 $('qa').innerHTML=qa.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 const pin='<svg width="22" height="22" viewBox="0 0 24 24" fill="#d9f23c" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
-const LOCS=[['Life Time North Shore','North Shore'],['The Picklr Wheaton','Wheaton'],['Kildeer','Northwest suburbs'],['Hanover','Northwest suburbs']];
+const LOCS=[['Life Time North Shore','North Shore'],['The Picklr Wheaton','Wheaton'],['Custom location','Upon request']];
 $('locs').innerHTML=LOCS.map(([n,a])=>`<div class="loc"><i>${pin}</i><div><b>${n}</b><span>${a}</span></div></div>`).join('');
 
 /* views */
-const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/);const v=pm?'prog':h==='drill'?'clinics':['book','clinics','programs'].includes(h)?h:'home';
+const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/);const v=pm?'prog':['drill','junior','plist'].includes(h)?'clinics':['book','clinics','programs'].includes(h)?h:'home';
  if(pm)renderProg(pm[1]);
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
- if(pm&&pm[2])$('signup').scrollIntoView();else if(h==='drill')$('drill').scrollIntoView();else window.scrollTo(0,0);};
+ if(pm&&pm[2])$('signup').scrollIntoView();else if(['drill','junior','plist'].includes(h))$(h).scrollIntoView();else window.scrollTo(0,0);};
 addEventListener('hashchange',show);
 
 /* booking */
@@ -681,7 +657,7 @@ function render(){
 }
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.day=b.dataset.d;st.slot=null;render();});
 $('times').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.slot=visible()[+b.dataset.i];render();});
-render();try{const m=JSON.parse(localStorage.getItem(SK)||'null')||{};[['su-name-i','f-name'],['su-phone','f-phone'],['su-email','f-email'],['su-level','f-level'],['dc-name','f-name'],['dc-phone','f-phone'],['dc-email','f-email'],['dc-level','f-level']].forEach(([a,b])=>{if(typeof m[b]==='string')$(a).value=m[b]});}catch(e){}renderClin();dcLinks();show();
+render();renderClin();show();
 fetch('clinics.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{SERIES=(d.series||[]).filter(x=>Array.isArray(x.sessions)&&x.sessions.length);renderClin();show();}).catch(()=>{});
 fetch('slots.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  const now=new Date(),pad=n=>String(n).padStart(2,'0'),nowS=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
