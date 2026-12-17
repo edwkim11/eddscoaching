@@ -109,6 +109,16 @@ footer a{color:#fff;font-weight:600}
 .note{font-size:14px;color:var(--mute);margin-top:14px}
 
 .view{display:none}.view.on{display:block}
+.pd{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.pd{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;gap:10px}.facts div{background:var(--card);border-radius:14px;padding:14px 16px}.facts small{display:block;color:var(--mute);font-size:14px}.facts b{font-size:17px}
+.wk{display:grid;gap:12px;margin-top:14px}.wk div{background:var(--card);border-radius:16px;padding:18px;border-left:5px solid var(--blue2)}.wk small{color:var(--blue2);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em}.wk h3{margin:2px 0 6px}.wk p{margin:0;color:var(--mute)}
+.learn{padding-left:20px;margin:10px 0 0}.learn li{margin-bottom:6px}
+.flow{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}.flow th,.flow td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.flow th{font-size:13px;color:var(--mute);text-transform:uppercase}.flow td:first-child{white-space:nowrap;font-weight:700;color:var(--blue2)}
+.cues{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cues span{background:var(--ball);color:var(--ballink);border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px}
+.series{display:grid;gap:10px;margin-top:10px}.series label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;font-weight:500}.series label:has(input:checked){border-color:var(--blue2)}.series input{margin-top:4px;width:20px;height:20px;accent-color:var(--blue2)}.series b{display:block}.series span{color:var(--mute);font-size:14px}
+.next{font-size:15px;color:var(--ink);background:var(--bg);border-radius:12px;padding:10px 12px;margin:4px 0}.next b{color:var(--blue2)}
+.prog .acts{display:flex;gap:18px;flex-wrap:wrap}
 .buckets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .bucket{display:flex;flex-direction:column;gap:10px;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px;min-height:220px}
 .bucket:hover{border-color:var(--blue2)}
@@ -305,10 +315,7 @@ footer a{color:#fff;font-weight:600}
 <section class="band">
   <div class="wrap">
     <div class="grid" id="clin"></div>
-    <div class="btns" style="max-width:520px">
-      <a class="btn b" href="https://tally.so/r/q55qAG" target="_blank" rel="noopener">Request a clinic spot <span>2-minute form</span></a>
-    </div>
-    <p class="note">Upcoming clinic dates and pricing go here once the next series is set.</p>
+    <p class="note">Sign up solo or with your own group (up to 8 players). Signing up holds your interest; I confirm every spot by text. No series on the calendar yet? Join the list and you'll hear first when dates are set.</p>
   </div>
 </section>
 </main>
@@ -324,12 +331,61 @@ footer a{color:#fff;font-weight:600}
   <div class="wrap">
     <div class="grid" id="progs"></div>
     <div class="path">
-      <h3>Inside Path to 5.0</h3>
-      <p>Create, predict, convert, compete. Each week has one theme, scored games and coaching cues you can take straight into match play.</p>
-      <div class="weeks" id="weeks"></div>
+      <h3>Look inside a program</h3>
+      <p>See the week-by-week plan, a full sample session and the upcoming dates before you sign up.</p>
+      <div class="weeks" id="weeks" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
     </div>
     <h2 style="margin-top:40px">Common questions</h2>
     <div class="qa" id="qa"></div>
+  </div>
+</section>
+</main>
+
+<!-- PROGRAM DETAIL -->
+<main id="v-prog" class="view">
+<header class="band sub"><div class="wrap">
+  <a class="back" href="#programs">← Program library</a>
+  <h1 id="pd-name"></h1>
+  <p id="pd-sum"></p>
+</div></header>
+<section class="band">
+  <div class="wrap pd">
+    <div>
+      <h2>The four weeks</h2>
+      <p id="pd-model" style="color:var(--mute);margin:0"></p>
+      <div class="wk" id="pd-weeks"></div>
+      <h2 style="margin-top:36px">What you'll leave with</h2>
+      <ul class="learn" id="pd-learn"></ul>
+      <h2 style="margin-top:36px" id="pd-sample-h"></h2>
+      <p id="pd-sample-p" style="color:var(--mute);margin:0"></p>
+      <table class="flow"><thead><tr><th>Min</th><th>Block</th><th>What happens</th></tr></thead><tbody id="pd-flow"></tbody></table>
+      <div class="cues" id="pd-cues"></div>
+    </div>
+    <aside>
+      <div class="facts" id="pd-facts"></div>
+      <a class="btn b" href="#" id="pd-jump" style="margin-top:14px">Sign up <span>solo or as a group</span></a>
+    </aside>
+  </div>
+  <div class="wrap" id="signup" style="margin-top:40px">
+    <div class="panel">
+      <h2 style="margin-top:0">Sign up for <span id="su-name"></span></h2>
+      <span class="lab">Which series?</span>
+      <div class="series" id="su-series"></div>
+      <span class="lab" style="margin-top:18px">Who's signing up?</span>
+      <div class="chips" id="su-who"><button type="button" data-v="solo" aria-pressed="true">Just me</button><button type="button" data-v="group" aria-pressed="false">Me and my group</button></div>
+      <form class="me" id="su-form" onsubmit="return false" style="margin-top:16px">
+        <label id="su-l-size" hidden>How many in your group (including you)?<select id="su-size"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+        <label class="full" id="su-l-names" hidden>Everyone else's names <span class="req">*</span><textarea id="su-names" maxlength="400" placeholder="One per line, e.g. Sam Lee, Pat Ortiz"></textarea></label>
+        <label>Your name <span class="req">*</span><input id="su-name-i" autocomplete="name"></label>
+        <label>Mobile <span class="req">*</span><input id="su-phone" type="tel" autocomplete="tel"></label>
+        <label>Email <span class="req">*</span><input id="su-email" type="email" autocomplete="email"></label>
+        <label>Your level (DUPR or self-rated) <span class="req">*</span><input id="su-level" placeholder="e.g. 4.2 DUPR"></label>
+        <label class="full">Anything I should know? <textarea id="su-notes" maxlength="600" placeholder="Goals, schedule limits, who in your group is at what level"></textarea></label>
+        <input id="su-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      </form>
+      <div class="btns"><a class="btn b" href="#" id="su-go" aria-disabled="true">Add your details</a></div>
+      <div class="sent" id="su-sent" hidden></div>
+    </div>
   </div>
 </section>
 </main>
@@ -362,17 +418,103 @@ const $=id=>document.getElementById(id);
 const progs=[
  ['All levels','Private coaching','One-on-one or with a partner. A plan built around your game, with a recap and homework after every session.','#book','See open times'],
  ['3.0 to 4.0','Path to 4.0','Build the foundation: consistent drops, a reliable kitchen game and smarter shot selection.','#clinics','Clinic details'],
- ['4.0 to 4.5','Path to 4.5','Handle pace, win the transition zone and start constructing points on purpose.','#clinics','Clinic details'],
- ['4.5 to 5.0','Path to 5.0','Create and convert advantages, stay solid under pace and control chaotic hands battles.','#clinics','Clinic details'],
+ ['4.0 to 4.5','Path to 4.5','Handle pace, win the transition zone and start constructing points on purpose.','#p-45','See the program'],
+ ['4.5 to 5.0','Path to 5.0','Create and convert advantages, stay solid under pace and control chaotic hands battles.','#p-50','See the program'],
  ['Group','PB Academy','Ongoing evening training sessions for players who want regular reps and coaching.',T,'Ask about Academy'],
  ['Juniors','Junior training','Fundamentals, footwork and match play for younger players, with parents kept in the loop.',T,'Request info'],
  ['Competitive','Tournament training','Game plans, pressure reps and match strategy for players getting ready to compete.',T,'Request info'],
  ['Remote','Online coaching and match analysis','Send your match video and get a breakdown of patterns, decisions and what to drill next.',T,'Request info']];
 const ext=h=>h.startsWith('http')?' target="_blank" rel="noopener"':'';
 $('progs').innerHTML=progs.map(([l,n,d,h,c])=>`<div class="prog"><span class="lvl">${l}</span><h3>${n}</h3><p>${d}</p><a href="${h}"${ext(h)}>${c} →</a></div>`).join('');
-const clin=[['Path to 4.0','For 3.5 players ready to be a steady 4.0. Drops, dinks, resets and patience.'],['Path to 4.5','For 4.0 players. Speed-ups, counters, transition defense and point building.'],['Path to 5.0','For 4.5 players. Advantage play, quality under pace and composure in fast exchanges.']];
-$('clin').innerHTML=clin.map(([n,d])=>`<div class="prog"><span class="lvl">4 weeks · 90 min</span><h3>${n}</h3><p>${d}</p><a href="${T}" target="_blank" rel="noopener">Request a spot →</a></div>`).join('');
-$('weeks').innerHTML=['Create and convert advantages','Quality under pace','Control chaos','Compete and adapt'].map((w,i)=>`<div><small>Week ${i+1}</small><b>${w}</b></div>`).join('');
+/* program library: edit text here */
+const PR={
+ '45':{name:'Path to 4.5',lvl:'4.0 to 4.5',
+  sum:'A four-week clinic for solid 4.0 players who want to handle pace, win the transition zone and start building points on purpose.',
+  who:'Consistent 4.0 players (about 3.9 to 4.3 DUPR)',
+  model:'Each week builds on the last: get to neutral, create the advantage, handle pressure, then put it together in live play.',
+  weeks:[['Neutral play and the transition','Get to the kitchen on your terms. Third-shot choices, resets from the transition zone and patient dinking that keeps you in the point.'],
+   ['Creating the advantage','Make the other team uncomfortable on purpose: dink placement, attackable balls, drive-drop patterns and when to take the ball out of the air.'],
+   ['Handling pressure','Speed-ups, counters and blocks. Read the ball as green, yellow or red so you know when to attack, when to reset and when to just survive.'],
+   ['Compete like a 4.5','Serve and return patterns, score-pressure games and match play with a game plan. Leave with your go-to patterns and a 30-day focus.']],
+  learn:['A reliable path from the baseline to the kitchen','A simple green / yellow / red read on every ball','Two or three go-to patterns you can name before the point','A plan for closing out games and coming back from behind','A written 30-day training focus'],
+  sample:['Sample session: Week 4, Compete Like a 4.5','Compete with a plan. Play the ball, play the score, and trust your patterns.',
+   [['0-10','Warm-up and recap','Dinks and volleys, then a cross-court skinny singles game calling green, yellow or red out loud.'],
+    ['10-25','Serve and return pattern game','Full points to 7. Bonus point for reaching the kitchen in three balls and stabilizing.'],
+    ['25-40','Read the advantage','2 up vs 2 back live points. Attack green balls only; a winner off a red ball scores zero.'],
+    ['40-55','Situational score games','Start at 8-8, 9-10, 10-7 and 5-9. Name your pattern before every point.'],
+    ['55-60','Water and game plan','Each team picks two go-to patterns and one habit to avoid.'],
+    ['60-80','Match play','Games to 11 with rotating partners. One timeout per game, used for one real adjustment.'],
+    ['80-90','Pressure round and wrap-up','Winners stay on from 3-3, win by 2. Then each player writes their next 30 days.']]],
+  cues:['Play the ball, then the score','Name your pattern','Attack only green','One adjustment at a time','Reset after a mistake']},
+ '50':{name:'Path to 5.0',lvl:'4.5 to 5.0',
+  sum:'A four-week clinic for 4.5 players chasing 5.0: create and convert advantages, keep quality under pace and stay composed when points break down.',
+  who:'Strong 4.5 players (about 4.4 to 4.9 DUPR)',
+  model:'Create, predict, convert, compete. One theme a week, scored games and cues you can take straight into match play.',
+  weeks:[['Create and convert advantages','Shot choices with a purpose: build pressure with placement and pace, recognize the ball you can finish and finish it.'],
+   ['Quality under pace','Keep swings compact and early as ball speed goes up. Drives, drops and hands that hold their shape when the rally gets fast.'],
+   ['Control chaos','Defense is not losing. Absorb pace, counter or reset off a speed-up, block drives to the feet and neutralize from the transition zone.'],
+   ['Compete and adapt','Live games with scouting, adjustments and score pressure. Bring the first three weeks together and leave with a plan.']],
+  learn:['Patterns that create the attackable ball, and the discipline to wait for it','Compact, early technique that holds up at 5.0 pace','A defensive progression: absorb, counter or reset, then re-attack','Composure in broken points','A plan for adjusting to opponents mid-match'],
+  sample:['Sample session: Week 3, Control Chaos','Your first job under pressure is to get back to neutral, not to win the point.',
+   [['0-5','Recap','Weeks 1 and 2 in two minutes, then introduce Control Chaos.'],
+    ['5-25','Speed-up, counter, reset','Progressions from speed-up to counter to reset, then extra counters before the reset. Rotate partners.'],
+    ['25-45','Survive the transition','A mid-court player drives at the kitchen; the kitchen blocks to their feet and they must control it.'],
+    ['45-60','2 up / 2 back neutralize','Coach starts every rally with a drive. The transition team neutralizes before moving up.'],
+    ['60-65','Water break',''],
+    ['65-90','Games','Live games. When attacked, neutralize first, then go back to your Week 1 and 2 patterns.']]],
+  cues:['Defense is not losing','Absorb, don\'t add','Reset first, attack second','Split, stop, then move','Compact and early']}
+};
+const PRFMT='4 weeks · one 90-minute session a week',PRSIZE='Small group, up to 8 players';
+let SERIES=[];  /* from clinics.json (built from EC Calendar "Path to X Session N" events) */
+const fmtD=s=>{const p=parts(s);return `${DOW[p.dow]} ${MON[p.m-1]} ${p.dd}`};
+const fmtT=s=>{const p=parts(s);return clock(p.h,p.mi)};
+const serLabel=x=>`${x.prog}: ${x.sessions.map(fmtD).join(', ')}, ${fmtT(x.sessions[0])}–${x.endTime||''} at ${x.loc}`;
+const nextFor=k=>SERIES.filter(x=>x.key===k);
+function renderClin(){
+ const card=(k,lvl,n,d)=>{const nx=k?nextFor(k):[];const when=nx.length?`<b>Next series:</b> starts ${fmtD(nx[0].sessions[0])}, ${fmtT(nx[0].sessions[0])} at ${esc(nx[0].loc)}`:'<b>Next series:</b> dates coming soon';
+  const acts=k?`<a href="#p-${k}">See the program →</a><a href="#p-${k}-join">${nx.length?'Sign up':'Join the list'} →</a>`:`<a href="${T}" target="_blank" rel="noopener">Join the list →</a>`;
+  return `<div class="prog"><span class="lvl">${lvl}</span><h3>${n}</h3><p>${d}</p><div class="next">${when}</div><span style="color:var(--mute);font-size:14px">${PRFMT} · ${PRSIZE}</span><div class="acts">${acts}</div></div>`};
+ $('clin').innerHTML=card(null,'3.5 to 4.0','Path to 4.0','For 3.5 players ready to be a steady 4.0. Drops, dinks, resets and patience.')+
+  card('45',PR['45'].lvl,'Path to 4.5','For 4.0 players. Speed-ups, counters, transition defense and point building.')+
+  card('50',PR['50'].lvl,'Path to 5.0','For 4.5 players. Advantage play, quality under pace and composure in fast exchanges.');
+ $('weeks').innerHTML=['45','50'].map(k=>`<div><small>${PR[k].lvl}</small><b>${PR[k].name}</b><p style="margin:6px 0 0;font-size:15px">${PR[k].weeks.map(w=>w[0]).join(' · ')}</p><a href="#p-${k}" style="color:var(--ball);font-weight:600;display:inline-block;margin-top:8px">Open the program →</a></div>`).join('');
+}
+const su={k:null,who:'solo',ser:''};
+function renderProg(k){
+ const P=PR[k];su.k=k;
+ $('pd-name').textContent=P.name;$('pd-sum').textContent=P.sum;$('pd-model').textContent=P.model;$('su-name').textContent=P.name;
+ $('pd-weeks').innerHTML=P.weeks.map(([t,d],i)=>`<div><small>Week ${i+1}</small><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+ $('pd-learn').innerHTML=P.learn.map(x=>`<li>${esc(x)}</li>`).join('');
+ $('pd-sample-h').textContent=P.sample[0];$('pd-sample-p').textContent=P.sample[1];
+ $('pd-flow').innerHTML=P.sample[2].map(([a,b,c])=>`<tr><td>${a}</td><td><b>${esc(b)}</b></td><td>${esc(c)}</td></tr>`).join('');
+ $('pd-cues').innerHTML=P.cues.map(c=>`<span>${esc(c)}</span>`).join('');
+ const nx=nextFor(k);
+ $('pd-facts').innerHTML=[['Level',P.lvl],['Who it\'s for',P.who],['Format',PRFMT],['Group size',PRSIZE],['Next series',nx.length?`Starts ${fmtD(nx[0].sessions[0])} at ${nx[0].loc}`:'Dates coming soon. Join the list.'],['Price','Shared when I confirm your spot']].map(([a,b])=>`<div><small>${a}</small><b>${esc(b)}</b></div>`).join('');
+ $('pd-jump').href='#p-'+k+'-join';
+ const opts=nx.map(x=>[x.id,`Starts ${fmtD(x.sessions[0])}`,`${x.sessions.map(fmtD).join(' · ')} · ${fmtT(x.sessions[0])}${x.endTime?'–'+x.endTime:''} · ${x.loc}`]).concat([['list','Next series (put me on the list)','I\'ll text you as soon as dates are set']]);
+ if(!opts.some(o=>o[0]===su.ser))su.ser=opts[0][0];
+ $('su-series').innerHTML=opts.map(([id,a,b])=>`<label><input type="radio" name="ser" value="${esc(id)}" ${id===su.ser?'checked':''}><div><b>${esc(a)}</b><span>${esc(b)}</span></div></label>`).join('');
+ suLinks();
+}
+const suReady=()=>['su-name-i','su-phone','su-email','su-level'].every(id=>$(id).value.trim())&&/\S+@\S+\.\S+/.test($('su-email').value)&&$('su-phone').value.replace(/\D/g,'').length>=10&&(su.who==='solo'||$('su-names').value.trim());
+function suLinks(){const g=$('su-go'),ok=suReady();g.setAttribute('aria-disabled',!ok);g.textContent=ok?(su.who==='group'?'Sign up my group':'Sign me up'):'Add your details';
+ $('su-l-size').hidden=$('su-l-names').hidden=su.who!=='group';}
+$('su-who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;su.who=b.dataset.v;$('su-who').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));suLinks();});
+$('su-series').addEventListener('change',e=>{su.ser=e.target.value;});
+$('su-form').addEventListener('input',suLinks);
+let suBusy=false;
+$('su-go').addEventListener('click',async e=>{e.preventDefault();if(suBusy||$('su-go').getAttribute('aria-disabled')==='true')return;
+ const P=PR[su.k],x=SERIES.find(z=>z.id===su.ser);let ph=$('su-phone').value.trim();const dg=ph.replace(/\D/g,'');ph=dg.length===10?'+1'+dg:dg.length===11&&dg[0]==='1'?'+'+dg:ph;
+ const names=$('su-names').value.split(/[\n,]+/).map(t=>t.trim()).filter(Boolean);
+ const d={name:$('su-name-i').value.trim(),phone:ph,email:$('su-email').value.trim(),level:$('su-level').value.trim(),goals:$('su-notes').value.trim(),
+  type:'Clinic sign-up: '+P.name,length:'4 weeks x 90 min',slot:x?serLabel(x):'Next series (waitlist)',slot_id:'',location:x?x.loc:'',
+  players:su.who==='group'?`Group of ${$('su-size').value}: me + ${names.join(', ')}`:'Just me',backup:'Clinic sign-up (no private lesson time)'};
+ if($('su-hp').value)d.website=$('su-hp').value;
+ const g=$('su-go'),old=g.textContent;suBusy=true;g.textContent='Sending…';
+ try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});const j=await r.json();if(!j.ok)throw 0;
+  $('su-sent').innerHTML=`<h3>You're on the list!</h3><p>Thanks ${esc(d.name.split(' ')[0])}. I got your ${su.who==='group'?'group\'s ':''}sign-up for <b>${esc(P.name)}</b>${x?' (series starting '+fmtD(x.sessions[0])+')':''}. I'll text you at ${esc(d.phone)} to confirm your spot and payment.</p>`;$('su-sent').hidden=false;g.textContent='Sent ✓';}
+ catch(err){g.textContent=old;$('su-sent').innerHTML='<p>Something went wrong sending. Please try again, or text me at (224) 288-0118.</p>';$('su-sent').hidden=false;}
+ finally{suBusy=false;}});
 const qa=[['How much are private lessons?','1:1 is $120 an hour, and each extra player adds $20 an hour (2:1 $140, 3:1 $160, 4:1 $180). Weekly packages save $20 an hour (1:1 $100 up to 4:1 $160) and are bought 3 sessions at a time. Lessons are booked in 90-minute minimums.'],['Can I bring a partner or a small group?','Yes. Choose 2:1, 3:1 or 4:1 when you request. The hourly rate covers the whole group, so splitting it lowers the cost per person.'],['Is my lesson booked when I send a request?','Not yet. I confirm every request by text once I\'ve secured a court, usually within 24 hours.'],['Do I need a membership at the facility?','It depends on the location. I\'ll let you know about any court fee or guest pass when I confirm.'],['What level do I need to be?','Privates are for every level. Clinics are grouped by level, so use the intake form if you\'re not sure which fits.']];
 $('qa').innerHTML=qa.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 const pin='<svg width="22" height="22" viewBox="0 0 24 24" fill="#d9f23c" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
@@ -380,9 +522,11 @@ const LOCS=[['Life Time North Shore','North Shore'],['The Picklr Wheaton','Wheat
 $('locs').innerHTML=LOCS.map(([n,a])=>`<div class="loc"><i>${pin}</i><div><b>${n}</b><span>${a}</span></div></div>`).join('');
 
 /* views */
-const show=()=>{const h=location.hash.slice(1);const v=['book','clinics','programs'].includes(h)?h:'home';
- document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));window.scrollTo(0,0);};
-addEventListener('hashchange',show);show();
+const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/);const v=pm?'prog':['book','clinics','programs'].includes(h)?h:'home';
+ if(pm)renderProg(pm[1]);
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ if(pm&&pm[2])$('signup').scrollIntoView();else window.scrollTo(0,0);};
+addEventListener('hashchange',show);
 
 /* booking */
 const st={grp:1,type:'one',len:90,loc:'Life Time North Shore',day:null,slot:null};
@@ -432,7 +576,8 @@ $('go').addEventListener('click',e=>{e.preventDefault();if($('go').getAttribute(
  if(!ready()||!$('f-backup').value.trim()){alertBox('To request a different time, fill in your details below (including your partners\' names) and list the days and times that work in <b>Backup times</b>, then tap <b>Request a different time</b> again.');$('f-backup').focus();return;}
  send(null);}));
 
-const visible=()=>slots.filter(s=>s.fit>=st.len&&(st.loc==='Custom'||s.loc===st.loc));
+const visible=()=>slots.filter(s=>s.fit>=st.len&&(st.loc==='Custom'||s.loc===st.loc||s.loc==='Any'));
+const locName=s=>s.loc!=='Any'?s.loc:st.loc==='Custom'?'Your location':st.loc;
 function render(){
  const v=visible(),days=[...new Set(v.map(s=>s.start.slice(0,10)))];
  if(st.slot&&!v.includes(st.slot))st.slot=null;
@@ -440,21 +585,22 @@ function render(){
  $('days').innerHTML=days.map(d=>{const p=parts(d+'T00:00'),n=v.filter(s=>s.start.startsWith(d)).length;
   return `<button type="button" data-d="${d}" aria-pressed="${d===st.day}"><small>${DOW[p.dow]}</small><strong>${p.dd}</strong><em>${n} time${n>1?'s':''}</em></button>`}).join('');
  const t=v.filter(s=>st.day&&s.start.startsWith(st.day));
- $('times').innerHTML=t.map((s,i)=>{const p=parts(s.start);return `<button type="button" data-i="${v.indexOf(s)}" aria-pressed="${s===st.slot}">${clock(p.h,p.mi)}<span>${esc(s.loc)}</span></button>`}).join('');
+ $('times').innerHTML=t.map((s,i)=>{const p=parts(s.start);return `<button type="button" data-i="${v.indexOf(s)}" aria-pressed="${s===st.slot}">${clock(p.h,p.mi)}<span>${esc(locName(s))}</span></button>`}).join('');
  if(st.day){const p=parts(st.day+'T00:00');$('times-h').textContent=`Open times on ${DOW[p.dow]}, ${MON[p.m-1]} ${p.dd}`;}
  $('none').hidden=days.length>0;$('times-wrap').hidden=!days.length;$('days').hidden=!days.length;
  const pr=price(),pp=st.grp>1?` ($${Math.round(pr/st.grp)} each)`:'',each=st.type==='one'?`$${pr}${pp}`:`$${pr}/session${pp} · $${pr*3} for 3`;
  const len=st.len===90?'90-min':'2-hr',kind=`${st.grp}:1 ${st.type==='one'?'single':'weekly'}`;
  $('rt').innerHTML=[1,2,3,4].map(g=>`<button type="button" data-v="${g}" aria-pressed="${g===st.grp}"><b>${g}:1</b><big>$${rate(g,'one')}</big><span>per hour</span><span>Weekly: $${rate(g,'pkg')}/hr</span></button>`).join('');
  $('ploc').hidden=st.loc!=='Custom';
- if(st.slot){const p=parts(st.slot.start);$('s-main').textContent=`${dayLabel(p)} · ${clock(p.h,p.mi)}–${endOf(p,st.len)}`;$('s-sub').textContent=`${st.slot.loc} · ${len} ${kind} · ${each}`;}
+ if(st.slot){const p=parts(st.slot.start);$('s-main').textContent=`${dayLabel(p)} · ${clock(p.h,p.mi)}–${endOf(p,st.len)}`;$('s-sub').textContent=`${locName(st.slot)} · ${len} ${kind} · ${each}`;}
  else{$('s-main').textContent='Pick a day and time';$('s-sub').textContent=`${len} ${kind} · ${each}`;}
  $('others').hidden=st.grp<2;[3,4].forEach(n=>$('l-p'+n).hidden=st.grp<n);
  links();
 }
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.day=b.dataset.d;st.slot=null;render();});
 $('times').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.slot=visible()[+b.dataset.i];render();});
-render();
+render();try{const m=JSON.parse(localStorage.getItem(SK)||'null')||{};[['su-name-i','f-name'],['su-phone','f-phone'],['su-email','f-email'],['su-level','f-level']].forEach(([a,b])=>{if(typeof m[b]==='string')$(a).value=m[b]});}catch(e){}renderClin();show();
+fetch('clinics.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{SERIES=(d.series||[]).filter(x=>Array.isArray(x.sessions)&&x.sessions.length);renderClin();show();}).catch(()=>{});
 fetch('slots.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  const now=new Date(),pad=n=>String(n).padStart(2,'0'),nowS=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
  slots=(d.slots||[]).filter(s=>typeof s.start==='string'&&s.start>nowS);$('sample').hidden=!d.sample;render();
