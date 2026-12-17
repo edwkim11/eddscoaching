@@ -102,6 +102,9 @@ label{font-weight:600;font-size:15px}
 .cta{background:var(--ball);color:var(--ballink)}
 .cta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
 .cta p{color:#2c3d17}
+.cta .wrap.bio{grid-template-columns:200px minmax(0,1fr);align-items:start}
+.bio-pic{width:200px;height:200px;border-radius:24px;background:rgba(0,0,0,.08);border:3px dashed rgba(0,0,0,.25);display:grid;place-items:center;text-align:center;font-weight:700;color:#2c3d17}
+@media(max-width:820px){.cta .wrap.bio{grid-template-columns:minmax(0,1fr)}.bio-pic{width:160px;height:160px}}
 @media(max-width:820px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--blue);color:#dfe9fb;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
@@ -327,30 +330,16 @@ footer a{color:#fff;font-weight:600}
 <header class="band sub"><div class="wrap">
   <a class="back" href="#">← Home</a>
   <h1>Clinics and group sessions</h1>
-  <p>Progression programs that build week to week, drill clinics for all levels, and junior clinics for ages 12 to 18. Everything here is a request: send your name and number, and I'll plan it out with you.</p>
+  <p>Drill clinics for all levels, junior clinics for ages 12 to 18, and progression programs that build week to week. Everything here is a request: send your name and number, and I'll plan it out with you.</p>
 </div></header>
 <div class="ctabs" id="ctabs"><div class="wrap">
-  <a href="#progression" data-s="progression" aria-current="true"><b>Progression programs</b><span>Path to 4.0 · 4.5 · 5.0, week to week</span></a>
-  <a href="#drill" data-s="drill" aria-current="false"><b>Drill clinics</b><span>All levels · one-off or weekly</span></a>
+  <a href="#drill" data-s="drill" aria-current="true"><b>Drill clinics</b><span>All levels · one-off or weekly</span></a>
   <a href="#junior" data-s="junior" aria-current="false"><b>Junior clinics</b><span>Ages 12 to 18</span></a>
+  <a href="#progression" data-s="progression" aria-current="false"><b>Progression programs</b><span>Path to 4.0 · 4.5 · 5.0, week to week</span></a>
 </div></div>
-<section class="band" id="progression">
+<section class="band csec" id="drill">
   <div class="wrap">
-    <h2 style="margin-top:0">Progression programs</h2>
-    <p style="color:var(--mute);max-width:65ch;margin:0 0 18px">Four-week programs where every session builds on the last. Pick the path for your level and follow it start to finish.</p>
-    <div class="grid" id="clin"></div>
-    <div class="panel" id="plist" style="margin-top:20px">
-      <h3 style="margin-top:0">Join the list</h3>
-      <p style="color:var(--mute);margin:0 0 8px">No dates set yet? Leave your name and number and you'll hear first when the next series opens.</p>
-      <span class="lab">Which program?</span>
-      <div class="chips" id="pl-prog"><button type="button" data-v="Path to 4.0" aria-pressed="true">Path to 4.0</button><button type="button" data-v="Path to 4.5" aria-pressed="false">Path to 4.5</button><button type="button" data-v="Path to 5.0" aria-pressed="false">Path to 5.0</button></div>
-      <div id="pl-box"></div>
-    </div>
-  </div>
-</section>
-<section class="band" id="drill" style="padding-top:0">
-  <div class="wrap">
-    <h2>Drill clinics</h2>
+    <h2 style="margin-top:0">Drill clinics</h2>
     <p style="color:var(--mute);max-width:65ch;margin:0 0 18px">Open to all levels. A high-rep session that's mostly drills, then finishes with competitive games so you use what you just practiced. Request one for your group as a one-off, or keep a standing weekly time with a set group. Send a request and I'll set it up with you in a group chat.</p>
     <div class="pd">
       <div>
@@ -366,9 +355,9 @@ footer a{color:#fff;font-weight:600}
     </div>
   </div>
 </section>
-<section class="band" id="junior" style="padding-top:0">
+<section class="band csec" id="junior" hidden>
   <div class="wrap">
-    <h2>Junior clinics</h2>
+    <h2 style="margin-top:0">Junior clinics</h2>
     <p style="color:var(--mute);max-width:65ch;margin:0 0 18px">For players ages 12 to 18. Same high-rep format as the drill clinics: mostly drills, then competitive games, with parents kept in the loop. Great for a team, a group of friends or siblings.</p>
     <div class="pd">
       <div>
@@ -380,6 +369,20 @@ footer a{color:#fff;font-weight:600}
     <div class="panel" style="margin-top:24px">
       <h3 style="margin-top:0">Request a junior clinic</h3>
       <div id="jr-box"></div>
+    </div>
+  </div>
+</section>
+<section class="band csec" id="progression" hidden>
+  <div class="wrap">
+    <h2 style="margin-top:0">Progression programs</h2>
+    <p style="color:var(--mute);max-width:65ch;margin:0 0 18px">Four-week programs where every session builds on the last. Pick the path for your level and follow it start to finish.</p>
+    <div class="grid" id="clin"></div>
+    <div class="panel" id="plist" style="margin-top:20px">
+      <h3 style="margin-top:0">Join the list</h3>
+      <p style="color:var(--mute);margin:0 0 8px">No dates set yet? Leave your name and number and you'll hear first when the next series opens.</p>
+      <span class="lab">Which program?</span>
+      <div class="chips" id="pl-prog"><button type="button" data-v="Path to 4.0" aria-pressed="true">Path to 4.0</button><button type="button" data-v="Path to 4.5" aria-pressed="false">Path to 4.5</button><button type="button" data-v="Path to 5.0" aria-pressed="false">Path to 5.0</button></div>
+      <div id="pl-box"></div>
     </div>
   </div>
 </section>
@@ -442,14 +445,14 @@ footer a{color:#fff;font-weight:600}
 </section>
 </main>
 
-<section class="band cta">
-  <div class="wrap">
+<section class="band cta" id="about">
+  <div class="wrap bio">
+    <div class="bio-pic" aria-label="Photo of Coach Eddie (coming soon)">Photo<br>coming soon</div>
     <div>
-      <h2>Not sure where to start?</h2>
-      <p>Fill out the player intake form. It takes about two minutes, and I'll recommend the right program, time and place for you.</p>
-    </div>
-    <div class="btns" style="margin:0">
-      <a class="btn b" href="https://tally.so/r/q55qAG" target="_blank" rel="noopener">Fill out the intake form <span>tally.so</span></a>
+      <h2>Meet Coach Eddie</h2>
+      <p>I'm Edward Kim, a pickleball coach based in the Chicago north and northwest suburbs. I coach privates, clinics and junior players at Life Time North Shore and The Picklr Wheaton, and I compete in tournaments myself.</p>
+      <p>My coaching is built on one idea: learn to create an advantage, read what's coming, and finish the point. Every player leaves with a plan and something specific to work on.</p>
+      <p style="font-size:14px;opacity:.75">Placeholder bio. Final text and photo coming soon.</p>
     </div>
   </div>
 </section>
@@ -605,11 +608,11 @@ $('locs').innerHTML=LOCS.map(([n,a])=>`<div class="loc"><i>${pin}</i><div><b>${n
 const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/);const v=pm?'prog':['drill','junior','plist','progression'].includes(h)?'clinics':['book','clinics','programs'].includes(h)?h:'home';
  if(pm)renderProg(pm[1]);
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
- if(pm&&pm[2])$('signup').scrollIntoView();else if(['drill','junior','plist','progression'].includes(h))$(h).scrollIntoView();else window.scrollTo(0,0);};
+ if(v==='clinics')setTab(h==='plist'?'progression':['drill','junior','progression'].includes(h)?h:CT);
+ if(pm&&pm[2])$('signup').scrollIntoView();else if(h==='plist')$('plist').scrollIntoView();else if(v==='clinics'&&h!=='clinics'){const t=$('ctabs').getBoundingClientRect().top+scrollY-document.querySelector('nav').offsetHeight;if(scrollY>t)window.scrollTo(0,t);}else window.scrollTo(0,0);};
+let CT='drill';const setTab=id=>{CT=id;document.querySelectorAll('.csec').forEach(x=>x.hidden=x.id!==id);$('ctabs').querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===id));};
 addEventListener('hashchange',show);
-const tabSync=()=>{if(!$('v-clinics').classList.contains('on'))return;let cur='progression';['progression','drill','junior'].forEach(id=>{if($(id).getBoundingClientRect().top<260)cur=id});
- $('ctabs').querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===cur));};
-addEventListener('scroll',tabSync,{passive:true});const navH=()=>{const n=document.querySelector('nav');if(n)$('ctabs').style.top=(n.offsetHeight-1)+'px'};navH();addEventListener('resize',navH);addEventListener('hashchange',()=>setTimeout(tabSync,50));
+const navH=()=>{const n=document.querySelector('nav');if(n)$('ctabs').style.top=(n.offsetHeight-1)+'px'};navH();addEventListener('resize',navH);
 
 /* booking */
 const st={grp:1,type:'one',len:90,loc:'Life Time North Shore',day:null,slot:null};
