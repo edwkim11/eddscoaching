@@ -329,6 +329,13 @@ footer a{color:#fff;font-weight:600}
         <h3 style="margin:0">Typical format (90 minutes)</h3>
         <table class="flow"><thead><tr><th>Min</th><th>Block</th><th>What happens</th></tr></thead><tbody id="dc-flow"></tbody></table>
         <p class="note">About two-thirds of the session is drills. Drill topics are picked for your group's level and goals.</p>
+        <h3 style="margin:24px 0 6px">How payment works</h3>
+        <ul class="learn" style="margin-top:4px">
+          <li><b>Life Time members</b> (at Life Time North Shore): Life Time charges its $30 clinic fee to your member account, and you Zelle me the other $25.</li>
+          <li><b>Non-members</b> and other locations: Zelle me the full $55.</li>
+          <li><b>Groups:</b> each player can pay their own share, or one person can Zelle the whole group's total at once (members' $25 plus non-members' $55).</li>
+        </ul>
+        <p class="note">I'll send Zelle details with your confirmation. Your spot is held once payment comes in.</p>
       </div>
       <aside class="facts" id="dc-facts"></aside>
     </div>
@@ -342,6 +349,9 @@ footer a{color:#fff;font-weight:600}
       <div class="chips" id="dc-loc"><button type="button" data-v="Life Time North Shore" aria-pressed="true">Life Time North Shore</button><button type="button" data-v="The Picklr Wheaton" aria-pressed="false">Picklr Wheaton</button><button type="button" data-v="Custom location" aria-pressed="false">Somewhere else</button></div>
       <form class="me" id="dc-form" onsubmit="return false" style="margin-top:16px">
         <label id="dc-l-size">Group size (including you)<select id="dc-size"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+        <label id="dc-l-mem">How many are Life Time members?<select id="dc-mem"></select></label>
+        <label id="dc-l-me" hidden>Are you a Life Time member?<select id="dc-me"><option value="no">No</option><option value="yes">Yes</option></select></label>
+        <p class="full note" id="dc-pay" style="margin:0"></p>
         <label class="full" id="dc-l-names">Everyone else's names <span class="req">*</span><textarea id="dc-names" maxlength="500" placeholder="One per line. Not sure of everyone yet? List who you have."></textarea></label>
         <label class="full" id="dc-l-custom" hidden>Where would you like to play?<input id="dc-custom" maxlength="120" placeholder="Club or courts"></label>
         <label class="full">Days and times that work <span class="req">*</span><textarea id="dc-when" maxlength="300" placeholder="e.g. Sundays around noon, or weekday evenings after 5"></textarea></label>
@@ -522,20 +532,29 @@ function renderClin(){
 /* drill clinics */
 const DC_PRICE=55,DC_MIN=6;
 $('dc-flow').innerHTML=[['0-10','Warm-up','Dinks and volleys to get loose, with a focus cue for the day.'],['10-35','Drill block 1','Core skill reps in pairs and fours, from cooperative to live.'],['35-65','Drill block 2','Pressure drills: add a target, a score or a live finish to each rep.'],['65-90','Competitive games','Scored game formats (skinny singles, king of the court, situational starts) that reward the drills you just did.']].map(([a,b,c])=>`<tr><td>${a}</td><td><b>${b}</b></td><td>${c}</td></tr>`).join('');
-$('dc-facts').innerHTML=[['Level','All levels'],['Length','90 minutes'],['Price',`$${DC_PRICE} per player`],['Group size',`${DC_MIN}-player minimum ($${DC_PRICE*DC_MIN}+ per session)`],['Schedule','One-off, or weekly with a set group']].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
+$('dc-facts').innerHTML=[['Level','All levels'],['Length','90 minutes'],['Price',`$${DC_PRICE} per player (Life Time members: $${DC_PRICE-30} by Zelle + $30 Life Time fee)`],['Group size',`${DC_MIN}-player minimum ($${DC_PRICE*DC_MIN}+ per session)`],['Schedule','One-off, or weekly with a set group']].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
 const dc={who:'group',freq:'One-off',loc:'Life Time North Shore'};
 const dcSeg=(id,key)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dc[key]=b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));dcLinks();});
 const dcReady=()=>['dc-name','dc-phone','dc-email','dc-level','dc-when'].every(id=>$(id).value.trim())&&/\S+@\S+\.\S+/.test($('dc-email').value)&&$('dc-phone').value.replace(/\D/g,'').length>=10&&(dc.who==='solo'||$('dc-names').value.trim());
-function dcLinks(){$('dc-l-size').hidden=$('dc-l-names').hidden=dc.who!=='group';$('dc-l-custom').hidden=dc.loc!=='Custom location';
+const DC_LT=30,DC_ME=DC_PRICE-DC_LT;
+const dcPay=()=>{const lt=dc.loc==='Life Time North Shore',grp=dc.who==='group',n=grp?+$('dc-size').value:1;
+ const m=!lt?0:grp?Math.min(+$('dc-mem').value||0,n):($('dc-me').value==='yes'?1:0),non=n-m;
+ return {lt,n,m,non,zelle:m*DC_ME+non*DC_PRICE,ltfee:m*DC_LT};};
+function dcLinks(){const grp=dc.who==='group',lt=dc.loc==='Life Time North Shore';
+ $('dc-l-size').hidden=$('dc-l-names').hidden=!grp;$('dc-l-custom').hidden=dc.loc!=='Custom location';
+ const n=+$('dc-size').value,cur=Math.min(+$('dc-mem').value||0,n);
+ if($('dc-mem').options.length!==n+1)$('dc-mem').innerHTML=Array.from({length:n+1},(_,i)=>`<option ${i===cur?'selected':''}>${i}</option>`).join('');
+ $('dc-l-mem').hidden=!(grp&&lt);$('dc-l-me').hidden=!(!grp&&lt);
+ const P=dcPay();$('dc-pay').innerHTML=P.lt&&P.m?`Per session: <b>$${P.zelle} by Zelle</b> to me (${P.m} member${P.m>1?'s':''} × $${DC_ME}${P.non?` + ${P.non} non-member${P.non>1?'s':''} × $${DC_PRICE}`:''}), plus Life Time's $${DC_LT} fee on each member's account.`:`Per session: <b>$${P.zelle} by Zelle</b> to me (${P.n} × $${DC_PRICE}).`;
  const ok=dcReady(),g=$('dc-go');g.setAttribute('aria-disabled',!ok);g.textContent=ok?'Send request':'Add your details';}
-dcSeg('dc-who','who');dcSeg('dc-freq','freq');dcSeg('dc-loc','loc');$('dc-form').addEventListener('input',dcLinks);
+dcSeg('dc-who','who');dcSeg('dc-freq','freq');dcSeg('dc-loc','loc');$('dc-form').addEventListener('input',dcLinks);$('dc-form').addEventListener('change',dcLinks);
 let dcBusy=false;
 $('dc-go').addEventListener('click',async e=>{e.preventDefault();if(dcBusy||$('dc-go').getAttribute('aria-disabled')==='true')return;
  let ph=$('dc-phone').value.trim();const dg=ph.replace(/\D/g,'');ph=dg.length===10?'+1'+dg:dg.length===11&&dg[0]==='1'?'+'+dg:ph;
  const names=$('dc-names').value.split(/[\n,]+/).map(t=>t.trim()).filter(Boolean),n=+$('dc-size').value;
  const d={name:$('dc-name').value.trim(),phone:ph,email:$('dc-email').value.trim(),level:$('dc-level').value.trim(),goals:$('dc-notes').value.trim(),
   type:'Clinic sign-up: Drill clinic ('+dc.freq+')',length:'90 min',slot:'',slot_id:'',location:dc.loc,custom:dc.loc==='Custom location'?$('dc-custom').value.trim():'',
-  players:dc.who==='group'?`Group of ${n}: me + ${names.join(', ')} ($${DC_PRICE*n}/session at $${DC_PRICE} each)`:'Just me (add me to an open drill clinic)',backup:$('dc-when').value.trim()};
+  players:(dc.who==='group'?`Group of ${n}: me + ${names.join(', ')}`:'Just me (add me to an open drill clinic)')+(()=>{const P=dcPay();return P.lt?` | LT members: ${P.m}, non-members: ${P.non} | Zelle $${P.zelle}/session`+(P.m?` + LT $${DC_LT} fee x${P.m}`:''):` | Zelle $${P.zelle}/session`})(),backup:$('dc-when').value.trim()};
  if($('dc-hp').value)d.website=$('dc-hp').value;
  const g=$('dc-go'),old=g.textContent;dcBusy=true;g.textContent='Sending…';
  try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});const j=await r.json();if(!j.ok)throw 0;
