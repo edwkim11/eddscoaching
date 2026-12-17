@@ -109,6 +109,12 @@ footer a{color:#fff;font-weight:600}
 .note{font-size:14px;color:var(--mute);margin-top:14px}
 
 .view{display:none}.view.on{display:block}
+.step{display:flex;align-items:center;gap:10px;margin:28px 0 12px}.step i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--ball);color:var(--ballink);display:grid;place-items:center;font:800 18px "Barlow Condensed"}.step b{font:800 24px "Barlow Condensed"}
+.ltype{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.ltype{grid-template-columns:minmax(0,1fr)}}
+.ltype button{text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;font-family:Barlow,sans-serif}
+.ltype button b{display:block;font:800 24px "Barlow Condensed"}.ltype button p{margin:4px 0 10px;color:var(--mute);font-size:15px}.ltype button small{display:block;font-weight:600;font-size:15px;color:var(--blue2)}
+.ltype button[aria-pressed=true]{border-color:var(--blue2);background:var(--blue2);color:#fff}.ltype button[aria-pressed=true] p{color:#dfe9fb}.ltype button[aria-pressed=true] small{color:var(--ball)}
 .ctabs{position:sticky;top:62px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
 .ctabs .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ctabs a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
@@ -266,19 +272,24 @@ footer a{color:#fff;font-weight:600}
 <header class="band sub"><div class="wrap">
   <a class="back" href="#">← Home</a>
   <h1>Request a private lesson</h1>
-  <p>Pick a time that works, then add your details. Requests are confirmed by text, usually within 24 hours, once I've locked in a court.</p>
+  <p>Choose your lesson type, pick a time that works and send a request. I confirm every request by text, usually within 24 hours, once I've locked in a court.</p>
 </div></header>
 <section class="band">
   <div class="wrap">
     <div id="sample" class="banner" hidden>Sample times shown for preview. Real openings appear here once this week's schedule is posted.</div>
-    <span class="lab">Players</span>
+    <div class="step" style="margin-top:0"><i>1</i><b>Choose your lesson type</b></div>
+    <div class="ltype" id="o-type" role="group" aria-label="Lesson type">
+      <button type="button" data-v="one" aria-pressed="true"><b>Single session</b><p>A one-off lesson. Book whenever you want one.</p><small>$120 · $140 · $160 · $180 per hour</small></button>
+      <button type="button" data-v="pkg" aria-pressed="false"><b>Weekly package</b><p>Same time each week. Paid upfront, 3 lessons at a time.</p><small>$100 · $120 · $140 · $160 per hour</small></button>
+    </div>
+    <div class="step"><i>2</i><b>How many players?</b></div>
     <div class="rt" id="rt" role="group" aria-label="Players"></div>
+    <div class="step"><i>3</i><b>Length and location</b></div>
     <div class="opts">
-      <div class="panel"><span class="lab">Lesson type</span><div class="chips" id="o-type"><button type="button" data-v="one" aria-pressed="true">Single session</button><button type="button" data-v="pkg" aria-pressed="false">Weekly, 3+ sessions</button></div></div>
       <div class="panel"><span class="lab">Length</span><div class="chips" id="o-len"><button type="button" data-v="90" aria-pressed="true">90 min</button><button type="button" data-v="120" aria-pressed="false">2 hours</button></div></div>
       <div class="panel" style="grid-column:1/-1"><span class="lab">Location</span><div class="chips" id="o-loc"><button type="button" data-v="Life Time North Shore" aria-pressed="true">Life Time North Shore</button><button type="button" data-v="The Picklr Wheaton" aria-pressed="false">Picklr Wheaton</button><button type="button" data-v="Custom" aria-pressed="false">Custom location</button></div><div class="ploc" id="ploc" hidden><label class="lab" for="cloc">Where would you like to play?</label><input id="cloc" type="text" placeholder="e.g. my club in Glenview, a court near Northbrook" maxlength="120"></div></div>
     </div>
-    <h3 style="margin-bottom:12px">Pick a day</h3>
+    <div class="step"><i>4</i><b>Pick a day and time</b></div>
     <div class="days" id="days" aria-label="Days with open times"></div>
     <div id="times-wrap">
       <h3 style="margin-top:24px" id="times-h">Pick a time</h3>
@@ -289,21 +300,20 @@ footer a{color:#fff;font-weight:600}
       <p>New lesson times are posted each week. Send a request with the days and times that work for you and I'll find a slot.</p>
       <a class="btn b" style="display:inline-flex" id="flex1" href="#">Request a different time</a>
     </div>
-    <h3 style="margin:28px 0 4px">Your details</h3>
+    <div class="step"><i>5</i><b>Your details</b></div>
     <p class="note" style="margin-top:0">Saved on this device so next time is faster.</p>
     <p class="note" id="back" hidden style="margin-top:0">Welcome back, <span id="back-n"></span>! Your details are filled in from last time. <a href="#" id="forget">Not you? Clear them</a></p>
     <div class="panel"><div class="me" id="me">
       <label>Full name <span class="req">*</span><input id="f-name" autocomplete="name" placeholder="Jane Doe"></label>
       <label>Mobile number <span class="req">*</span><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(847) 555-0123"></label>
-      <label>Email <span class="req">*</span><input id="f-email" type="email" autocomplete="email" placeholder="name@example.com"></label>
-      <label>Current DUPR or level <span class="req">*</span><select id="f-level"><option value="">Choose one</option><option>Under 3.0</option><option>3.0–3.49</option><option>3.5–3.99</option><option>4.0–4.49</option><option>4.5–4.99</option><option>5.0+</option><option>Unrated / not sure</option></select></label>
+      <label>Current DUPR or level (optional)<select id="f-level"><option value="">Choose one</option><option>Under 3.0</option><option>3.0–3.49</option><option>3.5–3.99</option><option>4.0–4.49</option><option>4.5–4.99</option><option>5.0+</option><option>Unrated / not sure</option></select></label>
       <div class="full others" id="others" hidden><span class="lab" style="margin:0">Who's playing with you? <span class="req">*</span></span><p class="note" style="margin:2px 0 6px">Just names. I only need contact details from you.</p><div class="me" style="margin-top:0"><label id="l-p2">Player 2 name<input id="f-p2" autocomplete="off" placeholder="Full name"></label><label id="l-p3">Player 3 name<input id="f-p3" autocomplete="off" placeholder="Full name"></label><label id="l-p4">Player 4 name<input id="f-p4" autocomplete="off" placeholder="Full name"></label></div></div>
       <label class="full">What do you want to work on? <span class="req">*</span><textarea id="f-goals" placeholder="e.g. third-shot drops, getting to the kitchen, tournament prep"></textarea></label>
       <label class="full">Backup times that also work (optional)<textarea id="f-backup" placeholder="In case your first pick gets taken"></textarea></label>
     </div></div>
     <p class="alt">None of these work? <a id="flex2" href="#">Request a different time</a> and I'll work something out.</p>
     <div id="sent" class="sent" hidden role="status"></div><input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
-    <p class="note">Weekly packages are a minimum of 3 sessions at the same time each week. Court fees and facility membership depend on location.</p>
+    <p class="note">Weekly packages are paid upfront, 3 lessons at a time, at the same time each week. Court fees and facility membership depend on location.</p>
   </div>
 </section>
 <div class="bar"><div class="wrap">
@@ -612,11 +622,11 @@ const dayLabel=p=>`${DOW[p.dow]} ${MON[p.m-1]} ${p.dd}`;
 const rate=(g,ty)=>(ty==='one'?120:100)+20*(g-1);
 const price=()=>rate(st.grp,st.type)*st.len/60;
 const GRP={1:'1:1 (just me)',2:'2:1 (me + 1)',3:'3:1 (me + 2)',4:'4:1 (me + 3)'};
-const TYPE={one:'Single session',pkg:'Weekly package (3-session minimum)'};
+const TYPE={one:'Single session',pkg:'Weekly package (3 lessons paid upfront)'};
 const LEN={90:'90 minutes',120:'2 hours'};
-const ME=[['name','f-name'],['phone','f-phone'],['email','f-email'],['level','f-level'],['goals','f-goals'],['backup','f-backup']];
+const ME=[['name','f-name'],['phone','f-phone'],['level','f-level'],['goals','f-goals'],['backup','f-backup']];
 const PN=()=>[2,3,4].filter(n=>n<=st.grp).map(n=>'f-p'+n);
-const ready=()=>['f-name','f-phone','f-email','f-level','f-goals',...PN()].every(id=>$(id).value.trim())&&/\S+@\S+\.\S+/.test($('f-email').value)&&$('f-phone').value.replace(/\D/g,'').length>=10;
+const ready=()=>['f-name','f-phone','f-goals',...PN()].every(id=>$(id).value.trim())&&$('f-phone').value.replace(/\D/g,'').length>=10;
 const url=(slot)=>{const q=new URLSearchParams({type:TYPE[st.type],length:LEN[st.len],group:GRP[st.grp]});
  if(st.grp>1){const n=PN().map(id=>$(id).value.trim()).filter(Boolean);if(n.length)q.set('group',GRP[st.grp]+' with '+n.join(', '));}
  if(slot){const p=parts(slot.start);q.set('slot',`${dayLabel(p)}, ${clock(p.h,p.mi)}–${endOf(p,st.len)}`);q.set('slot_id',slot.start);}
@@ -629,7 +639,7 @@ const seg=(id,key,cast)=>$(id).addEventListener('click',e=>{const b=e.target.clo
 seg('o-type','type',String);
 $('rt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.grp=+b.dataset.v;render();});
 const links=()=>{const g=$('go'),ok=!!st.slot&&ready();g.href=ok?url(st.slot):'#';g.setAttribute('aria-disabled',!ok);g.textContent=!st.slot?'Pick a time first':ok?'Send request':'Add your details below';$('flex1').href=$('flex2').href=url(null);};
-const KEEP=['f-name','f-phone','f-email','f-level','f-goals'],SK='coachEddieMe';
+const KEEP=['f-name','f-phone','f-level','f-goals'],SK='coachEddieMe';
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(Object.fromEntries(KEEP.map(id=>[id,$(id).value]))))}catch(e){}};
 try{const m=JSON.parse(localStorage.getItem(SK)||'null');if(m){KEEP.forEach(id=>{if(typeof m[id]==='string')$(id).value=m[id]});if(m['f-name'])$('back').hidden=false,$('back-n').textContent=m['f-name'].split(' ')[0];}}catch(e){}
 $('forget').addEventListener('click',e=>{e.preventDefault();try{localStorage.removeItem(SK)}catch(x){}KEEP.forEach(id=>$(id).value='');$('back').hidden=true;links();});
@@ -663,7 +673,7 @@ function render(){
  $('none').hidden=days.length>0;$('times-wrap').hidden=!days.length;$('days').hidden=!days.length;
  const pr=price(),pp=st.grp>1?` ($${Math.round(pr/st.grp)} each)`:'',each=st.type==='one'?`$${pr}${pp}`:`$${pr}/session${pp} · $${pr*3} for 3`;
  const len=st.len===90?'90-min':'2-hr',kind=`${st.grp}:1 ${st.type==='one'?'single':'weekly'}`;
- $('rt').innerHTML=[1,2,3,4].map(g=>`<button type="button" data-v="${g}" aria-pressed="${g===st.grp}"><b>${g}:1</b><big>$${rate(g,'one')}</big><span>per hour</span><span>Weekly: $${rate(g,'pkg')}/hr</span></button>`).join('');
+ $('rt').innerHTML=[1,2,3,4].map(g=>{const r=rate(g,st.type),ses=r*st.len/60;return `<button type="button" data-v="${g}" aria-pressed="${g===st.grp}"><b>${g}:1</b><big>$${r}</big><span>per hour</span><span>${st.type==='one'?`$${ses} per ${st.len===90?'90 min':'2 hr'} session`:`$${ses*3} for 3 lessons`}</span></button>`}).join('');
  $('ploc').hidden=st.loc!=='Custom';
  if(st.slot){const p=parts(st.slot.start);$('s-main').textContent=`${dayLabel(p)} · ${clock(p.h,p.mi)}–${endOf(p,st.len)}`;$('s-sub').textContent=`${locName(st.slot)} · ${len} ${kind} · ${each}`;}
  else{$('s-main').textContent='Pick a day and time';$('s-sub').textContent=`${len} ${kind} · ${each}`;}
