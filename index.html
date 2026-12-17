@@ -109,6 +109,13 @@ footer a{color:#fff;font-weight:600}
 .note{font-size:14px;color:var(--mute);margin-top:14px}
 
 .view{display:none}.view.on{display:block}
+.ctabs{position:sticky;top:62px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.ctabs .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ctabs a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.ctabs a b{display:block;font:800 19px "Barlow Condensed",sans-serif}.ctabs a span{font-size:13px;color:var(--mute)}
+.ctabs a[aria-current=true]{border-color:var(--blue2);background:var(--blue2);color:#fff}.ctabs a[aria-current=true] span{color:#dfe9fb}
+#progression,#drill,#junior,#plist{scroll-margin-top:90px}
+@media(max-width:620px){.ctabs a span{display:none}.ctabs a{padding:8px 10px;text-align:center}.ctabs a b{font-size:16px}}
 .pd{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:900px){.pd{grid-template-columns:minmax(0,1fr)}}
 .facts{display:grid;gap:10px}.facts div{background:var(--card);border-radius:14px;padding:14px 16px}.facts small{display:block;color:var(--mute);font-size:14px}.facts b{font-size:17px}
@@ -312,7 +319,12 @@ footer a{color:#fff;font-weight:600}
   <h1>Clinics and group sessions</h1>
   <p>Progression programs that build week to week, drill clinics for all levels, and junior clinics for ages 12 to 18. Everything here is a request: send your name and number, and I'll plan it out with you.</p>
 </div></header>
-<section class="band">
+<div class="ctabs" id="ctabs"><div class="wrap">
+  <a href="#progression" data-s="progression" aria-current="true"><b>Progression programs</b><span>Path to 4.0 · 4.5 · 5.0, week to week</span></a>
+  <a href="#drill" data-s="drill" aria-current="false"><b>Drill clinics</b><span>All levels · one-off or weekly</span></a>
+  <a href="#junior" data-s="junior" aria-current="false"><b>Junior clinics</b><span>Ages 12 to 18</span></a>
+</div></div>
+<section class="band" id="progression">
   <div class="wrap">
     <h2 style="margin-top:0">Progression programs</h2>
     <p style="color:var(--mute);max-width:65ch;margin:0 0 18px">Four-week programs where every session builds on the last. Pick the path for your level and follow it start to finish.</p>
@@ -580,11 +592,14 @@ const LOCS=[['Life Time North Shore','North Shore'],['The Picklr Wheaton','Wheat
 $('locs').innerHTML=LOCS.map(([n,a])=>`<div class="loc"><i>${pin}</i><div><b>${n}</b><span>${a}</span></div></div>`).join('');
 
 /* views */
-const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/);const v=pm?'prog':['drill','junior','plist'].includes(h)?'clinics':['book','clinics','programs'].includes(h)?h:'home';
+const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/);const v=pm?'prog':['drill','junior','plist','progression'].includes(h)?'clinics':['book','clinics','programs'].includes(h)?h:'home';
  if(pm)renderProg(pm[1]);
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
- if(pm&&pm[2])$('signup').scrollIntoView();else if(['drill','junior','plist'].includes(h))$(h).scrollIntoView();else window.scrollTo(0,0);};
+ if(pm&&pm[2])$('signup').scrollIntoView();else if(['drill','junior','plist','progression'].includes(h))$(h).scrollIntoView();else window.scrollTo(0,0);};
 addEventListener('hashchange',show);
+const tabSync=()=>{if(!$('v-clinics').classList.contains('on'))return;let cur='progression';['progression','drill','junior'].forEach(id=>{if($(id).getBoundingClientRect().top<260)cur=id});
+ $('ctabs').querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===cur));};
+addEventListener('scroll',tabSync,{passive:true});const navH=()=>{const n=document.querySelector('nav');if(n)$('ctabs').style.top=(n.offsetHeight-1)+'px'};navH();addEventListener('resize',navH);addEventListener('hashchange',()=>setTimeout(tabSync,50));
 
 /* booking */
 const st={grp:1,type:'one',len:90,loc:'Life Time North Shore',day:null,slot:null};
