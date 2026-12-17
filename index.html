@@ -310,12 +310,51 @@ footer a{color:#fff;font-weight:600}
 <header class="band sub"><div class="wrap">
   <a class="back" href="#">← Home</a>
   <h1>Clinics and group sessions</h1>
-  <p>Small groups matched by level, location and schedule. Each series runs four weeks with 90-minute sessions, so you build week over week.</p>
+  <p>Two ways to train in a group: progression programs that build week to week, and drill clinics for any level that you can book once or keep on a weekly schedule with your own group.</p>
 </div></header>
 <section class="band">
   <div class="wrap">
+    <h2 style="margin-top:0">Progression programs</h2>
+    <p style="color:var(--mute);max-width:65ch;margin:0 0 18px">Four-week programs where every session builds on the last. Pick the path for your level and follow it start to finish.</p>
     <div class="grid" id="clin"></div>
     <p class="note">Sign up solo or with your own group (up to 8 players). Signing up holds your interest; I confirm every spot by text. No series on the calendar yet? Join the list and you'll hear first when dates are set.</p>
+  </div>
+</section>
+<section class="band" id="drill" style="padding-top:0">
+  <div class="wrap">
+    <h2>Drill clinics</h2>
+    <p style="color:var(--mute);max-width:65ch;margin:0 0 18px">Open to all levels. A high-rep session that's mostly drills, then finishes with competitive games so you use what you just practiced. Book one for your group as a one-off, or keep a standing weekly time with a set group.</p>
+    <div class="pd">
+      <div>
+        <h3 style="margin:0">Typical format (90 minutes)</h3>
+        <table class="flow"><thead><tr><th>Min</th><th>Block</th><th>What happens</th></tr></thead><tbody id="dc-flow"></tbody></table>
+        <p class="note">About two-thirds of the session is drills. Drill topics are picked for your group's level and goals.</p>
+      </div>
+      <aside class="facts" id="dc-facts"></aside>
+    </div>
+    <div class="panel" style="margin-top:24px">
+      <h3 style="margin-top:0">Request a drill clinic</h3>
+      <span class="lab">How are you joining?</span>
+      <div class="chips" id="dc-who"><button type="button" data-v="group" aria-pressed="true">I'm bringing a group (6+)</button><button type="button" data-v="solo" aria-pressed="false">Just me: add me to an open clinic</button></div>
+      <span class="lab" style="margin-top:14px">How often?</span>
+      <div class="chips" id="dc-freq"><button type="button" data-v="One-off" aria-pressed="true">One-off</button><button type="button" data-v="Weekly (same group)" aria-pressed="false">Weekly with a set group</button></div>
+      <span class="lab" style="margin-top:14px">Where?</span>
+      <div class="chips" id="dc-loc"><button type="button" data-v="Life Time North Shore" aria-pressed="true">Life Time North Shore</button><button type="button" data-v="The Picklr Wheaton" aria-pressed="false">Picklr Wheaton</button><button type="button" data-v="Custom location" aria-pressed="false">Somewhere else</button></div>
+      <form class="me" id="dc-form" onsubmit="return false" style="margin-top:16px">
+        <label id="dc-l-size">Group size (including you)<select id="dc-size"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+        <label class="full" id="dc-l-names">Everyone else's names <span class="req">*</span><textarea id="dc-names" maxlength="500" placeholder="One per line. Not sure of everyone yet? List who you have."></textarea></label>
+        <label class="full" id="dc-l-custom" hidden>Where would you like to play?<input id="dc-custom" maxlength="120" placeholder="Club or courts"></label>
+        <label class="full">Days and times that work <span class="req">*</span><textarea id="dc-when" maxlength="300" placeholder="e.g. Sundays around noon, or weekday evenings after 5"></textarea></label>
+        <label>Your name <span class="req">*</span><input id="dc-name" autocomplete="name"></label>
+        <label>Mobile <span class="req">*</span><input id="dc-phone" type="tel" autocomplete="tel"></label>
+        <label>Email <span class="req">*</span><input id="dc-email" type="email" autocomplete="email"></label>
+        <label>Level(s) <span class="req">*</span><input id="dc-level" placeholder="e.g. mix of 3.0 to 3.5"></label>
+        <label class="full">What should we work on? <textarea id="dc-notes" maxlength="600" placeholder="Dinks, drops, resets, hands battles, serve and return..."></textarea></label>
+        <input id="dc-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      </form>
+      <div class="btns"><a class="btn b" href="#" id="dc-go" aria-disabled="true">Add your details</a></div>
+      <div class="sent" id="dc-sent" hidden></div>
+    </div>
   </div>
 </section>
 </main>
@@ -420,6 +459,7 @@ const progs=[
  ['3.0 to 4.0','Path to 4.0','Build the foundation: consistent drops, a reliable kitchen game and smarter shot selection.','#clinics','Clinic details'],
  ['4.0 to 4.5','Path to 4.5','Handle pace, win the transition zone and start constructing points on purpose.','#p-45','See the program'],
  ['4.5 to 5.0','Path to 5.0','Create and convert advantages, stay solid under pace and control chaotic hands battles.','#p-50','See the program'],
+ ['All levels','Drill clinics','High-rep drill sessions that finish with competitive games. $55 per player, 6-player minimum. One-off or weekly with your group.','#drill','See the format'],
  ['Group','PB Academy','Ongoing evening training sessions for players who want regular reps and coaching.',T,'Ask about Academy'],
  ['Juniors','Junior training','Fundamentals, footwork and match play for younger players, with parents kept in the loop.',T,'Request info'],
  ['Competitive','Tournament training','Game plans, pressure reps and match strategy for players getting ready to compete.',T,'Request info'],
@@ -479,6 +519,29 @@ function renderClin(){
   card('50',PR['50'].lvl,'Path to 5.0','For 4.5 players. Advantage play, quality under pace and composure in fast exchanges.');
  $('weeks').innerHTML=['45','50'].map(k=>`<div><small>${PR[k].lvl}</small><b>${PR[k].name}</b><p style="margin:6px 0 0;font-size:15px">${PR[k].weeks.map(w=>w[0]).join(' · ')}</p><a href="#p-${k}" style="color:var(--ball);font-weight:600;display:inline-block;margin-top:8px">Open the program →</a></div>`).join('');
 }
+/* drill clinics */
+const DC_PRICE=55,DC_MIN=6;
+$('dc-flow').innerHTML=[['0-10','Warm-up','Dinks and volleys to get loose, with a focus cue for the day.'],['10-35','Drill block 1','Core skill reps in pairs and fours, from cooperative to live.'],['35-65','Drill block 2','Pressure drills: add a target, a score or a live finish to each rep.'],['65-90','Competitive games','Scored game formats (skinny singles, king of the court, situational starts) that reward the drills you just did.']].map(([a,b,c])=>`<tr><td>${a}</td><td><b>${b}</b></td><td>${c}</td></tr>`).join('');
+$('dc-facts').innerHTML=[['Level','All levels'],['Length','90 minutes'],['Price',`$${DC_PRICE} per player`],['Group size',`${DC_MIN}-player minimum ($${DC_PRICE*DC_MIN}+ per session)`],['Schedule','One-off, or weekly with a set group']].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
+const dc={who:'group',freq:'One-off',loc:'Life Time North Shore'};
+const dcSeg=(id,key)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dc[key]=b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));dcLinks();});
+const dcReady=()=>['dc-name','dc-phone','dc-email','dc-level','dc-when'].every(id=>$(id).value.trim())&&/\S+@\S+\.\S+/.test($('dc-email').value)&&$('dc-phone').value.replace(/\D/g,'').length>=10&&(dc.who==='solo'||$('dc-names').value.trim());
+function dcLinks(){$('dc-l-size').hidden=$('dc-l-names').hidden=dc.who!=='group';$('dc-l-custom').hidden=dc.loc!=='Custom location';
+ const ok=dcReady(),g=$('dc-go');g.setAttribute('aria-disabled',!ok);g.textContent=ok?'Send request':'Add your details';}
+dcSeg('dc-who','who');dcSeg('dc-freq','freq');dcSeg('dc-loc','loc');$('dc-form').addEventListener('input',dcLinks);
+let dcBusy=false;
+$('dc-go').addEventListener('click',async e=>{e.preventDefault();if(dcBusy||$('dc-go').getAttribute('aria-disabled')==='true')return;
+ let ph=$('dc-phone').value.trim();const dg=ph.replace(/\D/g,'');ph=dg.length===10?'+1'+dg:dg.length===11&&dg[0]==='1'?'+'+dg:ph;
+ const names=$('dc-names').value.split(/[\n,]+/).map(t=>t.trim()).filter(Boolean),n=+$('dc-size').value;
+ const d={name:$('dc-name').value.trim(),phone:ph,email:$('dc-email').value.trim(),level:$('dc-level').value.trim(),goals:$('dc-notes').value.trim(),
+  type:'Clinic sign-up: Drill clinic ('+dc.freq+')',length:'90 min',slot:'',slot_id:'',location:dc.loc,custom:dc.loc==='Custom location'?$('dc-custom').value.trim():'',
+  players:dc.who==='group'?`Group of ${n}: me + ${names.join(', ')} ($${DC_PRICE*n}/session at $${DC_PRICE} each)`:'Just me (add me to an open drill clinic)',backup:$('dc-when').value.trim()};
+ if($('dc-hp').value)d.website=$('dc-hp').value;
+ const g=$('dc-go'),old=g.textContent;dcBusy=true;g.textContent='Sending…';
+ try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});const j=await r.json();if(!j.ok)throw 0;
+  $('dc-sent').innerHTML=`<h3>Request sent!</h3><p>Thanks ${esc(d.name.split(' ')[0])}. I got your ${dc.who==='group'?'group drill clinic request':'request to join an open drill clinic'}. I'll text you at ${esc(d.phone)} with a time and court.</p>`;$('dc-sent').hidden=false;g.textContent='Sent ✓';}
+ catch(err){g.textContent=old;$('dc-sent').innerHTML='<p>Something went wrong sending. Please try again, or text me at (224) 288-0118.</p>';$('dc-sent').hidden=false;}
+ finally{dcBusy=false;}});
 const su={k:null,who:'solo',ser:''};
 function renderProg(k){
  const P=PR[k];su.k=k;
@@ -522,10 +585,10 @@ const LOCS=[['Life Time North Shore','North Shore'],['The Picklr Wheaton','Wheat
 $('locs').innerHTML=LOCS.map(([n,a])=>`<div class="loc"><i>${pin}</i><div><b>${n}</b><span>${a}</span></div></div>`).join('');
 
 /* views */
-const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/);const v=pm?'prog':['book','clinics','programs'].includes(h)?h:'home';
+const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/);const v=pm?'prog':h==='drill'?'clinics':['book','clinics','programs'].includes(h)?h:'home';
  if(pm)renderProg(pm[1]);
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
- if(pm&&pm[2])$('signup').scrollIntoView();else window.scrollTo(0,0);};
+ if(pm&&pm[2])$('signup').scrollIntoView();else if(h==='drill')$('drill').scrollIntoView();else window.scrollTo(0,0);};
 addEventListener('hashchange',show);
 
 /* booking */
@@ -599,7 +662,7 @@ function render(){
 }
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.day=b.dataset.d;st.slot=null;render();});
 $('times').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.slot=visible()[+b.dataset.i];render();});
-render();try{const m=JSON.parse(localStorage.getItem(SK)||'null')||{};[['su-name-i','f-name'],['su-phone','f-phone'],['su-email','f-email'],['su-level','f-level']].forEach(([a,b])=>{if(typeof m[b]==='string')$(a).value=m[b]});}catch(e){}renderClin();show();
+render();try{const m=JSON.parse(localStorage.getItem(SK)||'null')||{};[['su-name-i','f-name'],['su-phone','f-phone'],['su-email','f-email'],['su-level','f-level'],['dc-name','f-name'],['dc-phone','f-phone'],['dc-email','f-email'],['dc-level','f-level']].forEach(([a,b])=>{if(typeof m[b]==='string')$(a).value=m[b]});}catch(e){}renderClin();dcLinks();show();
 fetch('clinics.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{SERIES=(d.series||[]).filter(x=>Array.isArray(x.sessions)&&x.sessions.length);renderClin();show();}).catch(()=>{});
 fetch('slots.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  const now=new Date(),pad=n=>String(n).padStart(2,'0'),nowS=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
