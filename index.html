@@ -317,7 +317,7 @@ footer a{color:#fff;font-weight:600}
     <div class="panel"><div class="me" id="me">
       <label>Full name <span class="req">*</span><input id="f-name" autocomplete="name" placeholder="Jane Doe"></label>
       <label>Mobile number <span class="req">*</span><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(847) 555-0123"></label>
-      <label>Current DUPR or level (optional)<select id="f-level"><option value="">Choose one</option><option>Under 3.0</option><option>3.0–3.49</option><option>3.5–3.99</option><option>4.0–4.49</option><option>4.5–4.99</option><option>5.0+</option><option>Unrated / not sure</option></select></label>
+      <label>Current DUPR or level <span class="req">*</span><select id="f-level"><option value="">Choose one</option><option>Under 3.0</option><option>3.0–3.49</option><option>3.5–3.99</option><option>4.0–4.49</option><option>4.5–4.99</option><option>5.0+</option><option>Unrated / not sure</option></select></label>
       <div class="full others" id="others" hidden><span class="lab" style="margin:0">Who's playing with you? <span class="req">*</span></span><p class="note" style="margin:2px 0 6px">Just names. I only need contact details from you.</p><div class="me" style="margin-top:0"><label id="l-p2">Player 2 name<input id="f-p2" autocomplete="off" placeholder="Full name"></label><label id="l-p3">Player 3 name<input id="f-p3" autocomplete="off" placeholder="Full name"></label><label id="l-p4">Player 4 name<input id="f-p4" autocomplete="off" placeholder="Full name"></label></div></div>
       <label class="full">What do you want to work on? <span class="req">*</span><textarea id="f-goals" placeholder="e.g. third-shot drops, getting to the kitchen, tournament prep"></textarea></label>
       <label class="full">Backup times that also work (optional)<textarea id="f-backup" placeholder="In case your first pick gets taken"></textarea></label>
@@ -563,7 +563,8 @@ function simpleForm(id,cfg){
   <form class="me" onsubmit="return false" style="margin-top:12px">
    <label>${cfg.nameLabel||'Your name'} <span class="req">*</span><input data-r="name" autocomplete="name"></label>
    <label>Mobile number <span class="req">*</span><input data-r="phone" type="tel" autocomplete="tel"></label>
-   <label class="full" data-r="lnames">Names of everyone in your group <span class="req">*</span><textarea data-r="names" maxlength="500" placeholder="${cfg.namesHint||'One per line, e.g. Sam Lee, Pat Ortiz'}"></textarea></label>
+   <label>${cfg.levelLabel||'Your DUPR or level'} <span class="req">*</span><select data-r="level"><option value="">Choose one</option><option>Under 3.0</option><option>3.0–3.49</option><option>3.5–3.99</option><option>4.0–4.49</option><option>4.5–4.99</option><option>5.0+</option><option>Unrated / not sure</option></select></label>
+   <label class="full" data-r="lnames">Names of everyone in your group <span class="req">*</span><textarea data-r="names" maxlength="500" placeholder="${cfg.namesHint||'One per line, with DUPR if you know it, e.g. Sam Lee 3.8'}"></textarea></label>
    ${cfg.times?`<div class="full ctime">
     <span class="lab">When works for you? <span class="req">*</span></span>
     <div class="chips" data-r="tmode"><button type="button" data-v="pick" aria-pressed="true">Pick an open time</button><button type="button" data-v="best" aria-pressed="false">Give me your best times</button></div>
@@ -576,9 +577,9 @@ function simpleForm(id,cfg){
   <div class="btns"><a class="btn b" href="#" data-r="go" aria-disabled="true">Add your name and number</a></div>
   <div class="sent" data-r="sent" hidden></div>`;
  const q=r=>box.querySelector(`[data-r="${r}"]`);let who=cfg.who||'solo',busy=false,tmode='pick',cday=null,cslot=null;
- try{const m=JSON.parse(localStorage.getItem(SK)||'null')||{};if(m['f-name'])q('name').value=m['f-name'];if(m['f-phone'])q('phone').value=m['f-phone'];}catch(e){}
+ try{const m=JSON.parse(localStorage.getItem(SK)||'null')||{};if(m['f-name'])q('name').value=m['f-name'];if(m['f-phone'])q('phone').value=m['f-phone'];if(m['f-level'])q('level').value=m['f-level'];}catch(e){}
  const timeOk=()=>(cfg.avail!=='req'||!!q('avail').value.trim())&&(!cfg.times||(tmode==='pick'?!!cslot:!!q('best').value.trim()));
- const ready=()=>q('name').value.trim()&&q('phone').value.replace(/\D/g,'').length>=10&&(who==='solo'||q('names').value.trim())&&timeOk();
+ const ready=()=>q('name').value.trim()&&q('phone').value.replace(/\D/g,'').length>=10&&q('level').value&&(who==='solo'||q('names').value.trim())&&timeOk();
  const slotLabel=x=>{const p=parts(x.start);return `${dayLabel(p)}, ${clock(p.h,p.mi)}–${endOf(p,90)}`};
  const drawTimes=()=>{if(!cfg.times)return;const v=slots.filter(x=>(x.fit||90)>=90),days=[...new Set(v.map(x=>x.start.slice(0,10)))];
   if(cslot&&!v.includes(cslot))cslot=null;if(!days.includes(cday))cday=days[0]||null;
@@ -588,17 +589,17 @@ function simpleForm(id,cfg){
   q('tnone').hidden=days.length>0;q('cdays').hidden=q('ctimes').hidden=!days.length;
   q('tsel').textContent=cslot?'Requested: '+slotLabel(cslot):'';upd();};
  const upd=()=>{q('lnames').hidden=q('gnote').hidden=who!=='group';const ok=ready(),g=q('go');g.setAttribute('aria-disabled',!ok);
-  g.textContent=ok?(who==='group'?'Send request for my group':'Send request'):!timeOk()&&q('name').value.trim()?(cfg.avail==='req'&&!q('avail').value.trim()?'Add your best availability':tmode==='pick'?'Pick a time, or give your best times':'Add your best times'):(who==='group'?'Add your name, number and group':'Add your name and number');};
+  g.textContent=ok?(who==='group'?'Send request for my group':'Send request'):!timeOk()&&q('name').value.trim()?(cfg.avail==='req'&&!q('avail').value.trim()?'Add your best availability':tmode==='pick'?'Pick a time, or give your best times':'Add your best times'):(who==='group'?'Add your name, number, level and group':'Add your name, number and level');};
  if(cfg.times){
   q('tmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tmode=b.dataset.v;q('tmode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));q('pickw').hidden=tmode!=='pick';q('bestw').hidden=tmode!=='best';upd();});
   q('cdays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cday=b.dataset.d;drawTimes();});
   q('ctimes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cslot=slots.find(x=>x.start===b.dataset.s)||null;drawTimes();});
   TIMEHOOKS.push(drawTimes);}
  q('who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.v;q('who').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd();});
- box.querySelector('form').addEventListener('input',upd);
+ box.querySelector('form').addEventListener('input',upd);box.querySelector('form').addEventListener('change',upd);
  q('go').addEventListener('click',async e=>{e.preventDefault();if(busy||q('go').getAttribute('aria-disabled')==='true')return;
   const names=q('names').value.split(/[\n,]+/).map(t=>t.trim()).filter(Boolean),x=cfg.extra?cfg.extra():{};
-  const d=Object.assign({name:q('name').value.trim(),phone:e164(q('phone').value),email:'',level:'',goals:'',length:'',slot:'',slot_id:'',location:'',
+  const d=Object.assign({name:q('name').value.trim(),phone:e164(q('phone').value),email:'',level:q('level').value,goals:'',length:'',slot:'',slot_id:'',location:'',
    length:cfg.times?'90 min':'',slot:!cfg.times?'':tmode==='pick'&&cslot?slotLabel(cslot):'Best times: '+q('best').value.trim(),slot_id:cfg.times&&tmode==='pick'&&cslot?cslot.start:'',
    players:who==='group'?`Group of ${names.length+1}: ${q('name').value.trim()} (signing up) + ${names.join(', ')}`:'Just me',backup:cfg.avail&&q('avail').value.trim()?q('avail').value.trim():''},x);
   if(q('hp').value)d.website=q('hp').value;
@@ -609,7 +610,7 @@ function simpleForm(id,cfg){
   finally{busy=false;}});
  upd();}
 simpleForm('dc-box',{who:'group',times:true,extra:()=>({type:'Clinic request: Drill clinic',what:'a drill clinic'})});
-simpleForm('jr-box',{who:'group',times:true,nameLabel:'Your name (parent or player)',namesHint:'Players\' names and ages, one per line, e.g. Sam Lee (14)',extra:()=>({type:'Clinic request: Junior clinic (ages 12-18)',what:'a junior clinic'})});
+simpleForm('jr-box',{who:'group',times:true,nameLabel:'Your name (parent or player)',levelLabel:'Player\'s DUPR or level',namesHint:'Players\' names, ages and DUPR if known, one per line, e.g. Sam Lee (14, 3.5)',extra:()=>({type:'Clinic request: Junior clinic (ages 12-18)',what:'a junior clinic'})});
 let plProg='Path to 4.0';
 $('pl-prog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;plProg=b.dataset.v;$('pl-prog').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
 simpleForm('pl-box',{avail:'req',extra:()=>({type:'Clinic list: '+plProg,slot:'Next series (waitlist)',what:plProg+' (next series list)'})});
@@ -693,7 +694,7 @@ const TYPE={one:'Single session',pkg:'Weekly package (3 lessons paid upfront)'};
 const LEN={90:'90 minutes',120:'2 hours'};
 const ME=[['name','f-name'],['phone','f-phone'],['level','f-level'],['goals','f-goals'],['backup','f-backup']];
 const PN=()=>[2,3,4].filter(n=>n<=st.grp).map(n=>'f-p'+n);
-const ready=()=>['f-name','f-phone','f-goals',...PN()].every(id=>$(id).value.trim())&&$('f-phone').value.replace(/\D/g,'').length>=10;
+const ready=()=>['f-name','f-phone','f-level','f-goals',...PN()].every(id=>$(id).value.trim())&&$('f-phone').value.replace(/\D/g,'').length>=10;
 const url=(slot)=>{const q=new URLSearchParams({type:TYPE[st.type],length:LEN[st.len],group:GRP[st.grp]});
  if(st.grp>1){const n=PN().map(id=>$(id).value.trim()).filter(Boolean);if(n.length)q.set('group',GRP[st.grp]+' with '+n.join(', '));}
  if(slot){const p=parts(slot.start);q.set('slot',`${dayLabel(p)}, ${clock(p.h,p.mi)}–${endOf(p,st.len)}`);q.set('slot_id',slot.start);}
