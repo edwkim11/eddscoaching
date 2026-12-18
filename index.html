@@ -593,7 +593,9 @@ function simpleForm(id,cfg){
     <div data-r="pickw"><p class="note" data-r="tnone" hidden style="margin:10px 0 0">No open times right now. Tap "Give me your best times" instead.</p><div class="days" data-r="cdays" style="margin-top:12px"></div><div class="times" data-r="ctimes"></div><p class="note" data-r="tsel" style="margin:10px 0 0"></p></div>
     <label data-r="bestw" hidden style="margin-top:12px">Your best days and times<textarea data-r="best" maxlength="400" placeholder="e.g. Weekday evenings after 6, or Sunday mornings"></textarea></label>
    </div>`:''}
+   ${cfg.loc?`<label class="full">Preferred location<select data-r="loc"><option value="">No preference</option><option>Life Time North Shore</option><option>Picklr Wheaton</option><option value="Custom">Somewhere else (tell me in the notes)</option></select></label>`:''}
    ${cfg.avail?`<label class="full" data-r="availw">Your best availability${cfg.avail==='req'?' <span class="req">*</span>':' (optional)'}<textarea data-r="avail" maxlength="400" placeholder="Days and times that usually work, e.g. Tue/Thu evenings after 6, Sunday mornings"></textarea></label>`:''}
+   <label class="full">Special notes (optional)<textarea data-r="notes" maxlength="600" placeholder="Anything I should know: goals, injuries, what you want to work on, questions"></textarea></label>
    <input data-r="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
   </form>
   <div class="btns"><a class="btn b" href="#" data-r="go" aria-disabled="true">Add your name and number</a></div>
@@ -637,9 +639,9 @@ function simpleForm(id,cfg){
  box.querySelector('form').addEventListener('input',upd);box.querySelector('form').addEventListener('change',upd);
  q('go').addEventListener('click',async e=>{e.preventDefault();if(busy||q('go').getAttribute('aria-disabled')==='true')return;
   const names=nameList(),x=cfg.extra?cfg.extra():{};
-  const d=Object.assign({name:q('name').value.trim(),phone:e164(q('phone').value),email:'',level:q('level').value,goals:'',length:'',slot:'',slot_id:'',location:'',
+  const d=Object.assign({name:q('name').value.trim(),phone:e164(q('phone').value),email:'',level:q('level').value,goals:q('notes').value.trim(),length:'',slot:'',slot_id:'',location:'',
    length:cfg.times?'90 min':'',slot:!cfg.times?'':mode()==='pick'&&cslot?slotLabel(cslot):'Best times: '+q('best').value.trim(),slot_id:cfg.times&&mode()==='pick'&&cslot?cslot.start:'',
-   players:who==='group'?(SELF?`Group of ${names.length+1}: ${q('name').value.trim()} (signing up) + ${names.join('; ')}`:`Group of ${names.length}: ${names.join('; ')} (signed up by ${q('name').value.trim()})`):'Just me',backup:cfg.avail&&q('avail').value.trim()?q('avail').value.trim():''},x);
+   location:cfg.loc?(q('loc').value||'No preference'):'',players:who==='group'?(SELF?`Group of ${names.length+1}: ${q('name').value.trim()} (signing up) + ${names.join('; ')}`:`Group of ${names.length}: ${names.join('; ')} (signed up by ${q('name').value.trim()})`):'Just me',backup:cfg.avail&&q('avail').value.trim()?q('avail').value.trim():''},x);
   if(q('hp').value)d.website=q('hp').value;
   const g=q('go'),old=g.textContent;busy=true;g.textContent='Sending…';
   try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});const j=await r.json();if(!j.ok)throw 0;
@@ -647,8 +649,8 @@ function simpleForm(id,cfg){
   catch(err){g.textContent=old;q('sent').innerHTML='<p>Something went wrong sending. Please try again, or text me at (224) 288-0118.</p>';q('sent').hidden=false;}
   finally{busy=false;}});
  upd();}
-simpleForm('dc-box',{who:'group',times:true,gmin:4,gmax:6,extra:()=>({type:'Clinic request: Drill clinic',what:'a drill clinic'})});
-simpleForm('jr-box',{who:'group',times:true,gmin:4,gmax:6,selfCounts:false,nameLabel:'Your name (parent or player)',boxHint:'Name, age, DUPR',boxEx:'e.g. Sam Lee, 14, 3.5',levelLabel:'Player\'s DUPR or level',namesHint:'Players\' names, ages and DUPR if known, one per line, e.g. Sam Lee (14, 3.5)',extra:()=>({type:'Clinic request: Junior clinic (ages 12-18)',what:'a junior clinic'})});
+simpleForm('dc-box',{who:'group',times:true,loc:true,gmin:4,gmax:6,extra:()=>({type:'Clinic request: Drill clinic',what:'a drill clinic'})});
+simpleForm('jr-box',{who:'group',times:true,loc:true,gmin:4,gmax:6,selfCounts:false,nameLabel:'Your name (parent or player)',boxHint:'Name, age, DUPR',boxEx:'e.g. Sam Lee, 14, 3.5',levelLabel:'Player\'s DUPR or level',namesHint:'Players\' names, ages and DUPR if known, one per line, e.g. Sam Lee (14, 3.5)',extra:()=>({type:'Clinic request: Junior clinic (ages 12-18)',what:'a junior clinic'})});
 let plProg='Path to 4.0';
 $('pl-prog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;plProg=b.dataset.v;$('pl-prog').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
 simpleForm('pl-box',{avail:'req',gmin:4,gmax:4,extra:()=>({type:'Clinic list: '+plProg,slot:'Next series (waitlist)',what:plProg+' (next series list)'})});
