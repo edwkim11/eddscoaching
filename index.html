@@ -238,7 +238,7 @@ footer a{color:#fff;font-weight:600}
 
 <nav aria-label="Main">
   <b class="brand"><a href="#" style="text-decoration:none">Eddie Kim - Pickleball Pro and Pickleball Coach</a></b>
-  <div class="links"><a href="#book">Private lessons</a><a href="#clinics">Clinics</a><a href="#programs">Program library</a><a href="#results" id="nav-results" hidden>Results</a></div>
+  <div class="links"><a href="#book">Private lessons</a><a href="#clinics">Clinics</a><a href="#programs">Program library</a><a href="#results" id="nav-results">Tournament Results</a></div>
 </nav>
 
 <!-- HOME -->
@@ -423,7 +423,7 @@ footer a{color:#fff;font-weight:600}
 </section>
 </main>
 
-<!-- RESULTS (hidden until launch: only shown with ?preview in the URL) -->
+<!-- RESULTS -->
 <main id="v-results" class="view">
 <header class="band sub"><div class="wrap">
   <a class="back" href="#">← Home</a>
@@ -699,7 +699,7 @@ const renderRes=()=>{const fmtM=d=>{const [y,m]=d.split('-');return ['Jan','Feb'
   <td><b>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.tournament)} ↗</a>`:esc(r.tournament)}</b></td>
   <td>${esc(r.event)}</td><td><span class="rplace ${esc(r.medal||'')}">${esc(r.place)}</span></td><td>${fmtM(r.date)}</td></tr>`).join('')}</tbody></table>`:'<p>Results coming soon.</p>';};
 renderRes();
-if(/[?&]preview\b/.test(location.search))$('nav-results').hidden=false;
+
 const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/);const v=pm?'prog':['drill','junior','plist','progression'].includes(h)?'clinics':['book','clinics','programs','lessons','results'].includes(h)?h:'home';
  if(pm)renderProg(pm[1]);
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
