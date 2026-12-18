@@ -470,7 +470,7 @@ footer a{color:#fff;font-weight:600}
       <div class="bio-pic"><img src="eddie.jpg" alt="Coach Eddie Kim tossing a pickleball before a point" width="900" height="1105" loading="lazy"></div>
       <div class="bio-txt">
         <span class="kick">Meet your coach</span>
-        <div class="bio-h"><h2>Coach Eddie</h2><a class="dupr" id="dupr" target="_blank" rel="noopener"><small>DUPR</small><span id="dupr-d">–.––</span><em>Doubles</em></a></div>
+        <div class="bio-h"><h2>Coach Eddie</h2><a class="dupr" id="dupr" target="_blank" rel="noopener"><small>DUPR</small><span id="dupr-d">–.––</span><em>rated player</em></a></div>
         <p class="bio-lead">Competitive player. Lifelong athlete. Coach who's still chasing the next level himself.</p>
         <div class="bio-stats"><div><b>4+</b><span>years competing</span></div><div><b>D1</b><span>college soccer</span></div><div><b>Both</b><span>doubles &amp; singles</span></div></div>
         <p>I'm Eddie Kim. I grew up playing every sport with a ball (soccer, basketball, volleyball, ping pong) and went on to play Division 1 soccer in college. Then I found pickleball, and it quickly became my favorite sport. I've been competing for over four years and I'm working to play at the highest levels in both doubles and singles.</p>
@@ -660,7 +660,7 @@ const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/)
 let CT='drill';const setTab=id=>{CT=id;document.querySelectorAll('.csec').forEach(x=>x.hidden=x.id!==id);$('ctabs').querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===id));};
 addEventListener('hashchange',show);
 /* DUPR badge: set rating + profile link here */
-const DUPR={doubles:'',url:''};
+const DUPR={doubles:'5.5+',url:''};
 if(DUPR.doubles)$('dupr-d').textContent=DUPR.doubles;if(DUPR.url){$('dupr').href=DUPR.url;$('dupr').title='See my DUPR profile';}
 const navH=()=>{const n=document.querySelector('nav');if(n)$('ctabs').style.top=(n.offsetHeight-1)+'px'};navH();addEventListener('resize',navH);
 
