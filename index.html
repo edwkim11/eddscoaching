@@ -44,10 +44,10 @@ nav .links a:hover{background:rgba(255,255,255,.14)}
 .hero.photo::after{content:'';position:absolute;top:0;right:0;bottom:0;aspect-ratio:1375/1144;max-width:100%;background:url(hero.jpg) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%);pointer-events:none}
 @media(max-width:820px){.hero.photo{background:linear-gradient(180deg,rgba(14,29,64,.55),rgba(14,29,64,.92) 55%),url(hero.jpg) 22% top/cover no-repeat,#0e1d40}.hero.photo::after{display:none}.hero.photo .wrap>:not(:first-child){display:none}}
 @media(max-width:600px){nav .brand{font-size:17px!important;white-space:normal!important;line-height:1.2;max-width:100%}}
-.hero.photo .wrap{max-width:1560px;grid-template-columns:minmax(0,440px) minmax(0,1fr) minmax(0,500px);align-items:start;padding-block:8px 40px}
+.hero.photo .wrap{max-width:1340px;grid-template-columns:minmax(0,440px) minmax(0,1fr) minmax(0,500px);align-items:start;padding-block:8px 40px}
 .hero.photo .wrap>:not(:first-child){visibility:visible}
 .hero.photo .wrap>.hbio{grid-column:3;margin-top:300px}
-.hero.photo::after{left:22%;right:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.hero.photo::after{left:var(--imgx,22%);right:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 90%,transparent)}
 .hbio{background:rgba(10,22,52,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:22px;color:#fff}
 .hbio .kick{color:var(--ball)}.hbio .bio-h h2{color:#fff;font-size:34px}.hbio .bio-lead{color:#fff!important;font-size:17px!important}
 .hbio .bio-txt p{color:#d6e2f7;font-size:15px;line-height:1.5}
@@ -661,6 +661,13 @@ const renderLv=()=>{$('lv-chips').innerHTML=LV.map(x=>`<button type="button" dat
  <p class="lvhw"><b>Typical homework:</b> ${esc(x.hw)}</p><p class="note" style="margin-top:8px">After every lesson you get a recap text with what we worked on and your homework.</p>`;};
 $('lv-chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LVK=b.dataset.k;renderLv();});
 renderLv();
+/* hero: anchor photo to the coach card so his hand/foot sit just left of it and paddle/ball stay above it */
+const heroFit=()=>{const h=document.querySelector('.hero.photo'),c=h&&h.querySelector('.hbio');if(!h||!c)return;
+ if(innerWidth<=1100){c.style.marginTop='';h.style.removeProperty('--imgx');return;}
+ for(let i=0;i<3;i++){const H=h.offsetHeight,hr=h.getBoundingClientRect(),wt=c.parentElement.getBoundingClientRect().top-hr.top;
+  c.style.marginTop=Math.max(0,Math.round(.37*H-wt))+'px';
+  const H2=h.offsetHeight,cl=c.getBoundingClientRect().left-hr.left;h.style.setProperty('--imgx',Math.round(cl-.505*H2-28)+'px');}};
+addEventListener('resize',heroFit);addEventListener('load',heroFit);heroFit();
 const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/);const v=pm?'prog':['drill','junior','plist','progression'].includes(h)?'clinics':['book','clinics','programs','lessons'].includes(h)?h:'home';
  if(pm)renderProg(pm[1]);
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
