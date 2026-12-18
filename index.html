@@ -538,6 +538,7 @@ const progs=[
  ['All levels · Custom','Drill clinics','High-rep drill sessions that finish with competitive games. Open to all levels, or custom-built around your group\'s level and goals. One-off or weekly.','#drill','See the format'],
  ['Ages 12 to 18','Junior clinics','Drill-heavy clinics that finish with competitive games, for players 12 to 18. Parents kept in the loop.','#junior','See the format'],
  ['Competitive','Tournament training','Train like it\'s match day. Sessions replicate tournament pressure as closely as possible with scored games, pressure points and real consequences. We talk through handling nerves and tightness, and build your strategy and game plan for competition.','#book','Request a session'],
+ ['Singles · Private','Singles performance training','An athletic, high-intensity program built for the singles court. Refine the mechanics of your groundstrokes, volleys and moving volleys, then pressure-test them with conditioning built in: court-coverage footwork, split-step timing and point-play intervals that build the engine to win long rallies.','#book','Request a session'],
  ['Remote','Online coaching and match analysis','Send your match video and get a breakdown of patterns, decisions and what to drill next.',T,'Request info']];
 const ext=h=>h.startsWith('http')?' target="_blank" rel="noopener"':'';
 $('progs').innerHTML=progs.map(([l,n,d,h,c])=>`<div class="prog"><span class="lvl">${l}</span><h3>${n}</h3><p>${d}</p><a href="${h}"${ext(h)}>${c} →</a></div>`).join('');
