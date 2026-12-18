@@ -571,8 +571,8 @@ const FLOW=[['0-10','Warm-up','Dinks and volleys to get loose, with a focus cue 
 const flowRows=f=>f.map(([a,b,c])=>`<tr><td>${a}</td><td><b>${b}</b></td><td>${c}</td></tr>`).join('');
 const factRows=f=>f.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
 $('dc-flow').innerHTML=$('jr-flow').innerHTML=flowRows(FLOW);
-$('dc-facts').innerHTML=factRows([['Level','All levels'],['Length','90 minutes'],['Price','$60 per player'],['Group size','6-player minimum'],['Schedule','One-off, or weekly with a set group']]);
-$('jr-facts').innerHTML=factRows([['Ages','12 to 18'],['Length','90 minutes'],['Price','$60 per player'],['Group size','6-player minimum'],['Schedule','One-off, or weekly with a set group']]);
+$('dc-facts').innerHTML=factRows([['Level','All levels'],['Length','90 minutes'],['Price','$60 per player'],['Group size','4 to 6 players'],['Schedule','One-off, or weekly with a set group']]);
+$('jr-facts').innerHTML=factRows([['Ages','12 to 18'],['Length','90 minutes'],['Price','$60 per player'],['Group size','4 to 6 players'],['Schedule','One-off, or weekly with a set group']]);
 const e164=v=>{const d=v.replace(/\D/g,'');return d.length===10?'+1'+d:d.length===11&&d[0]==='1'?'+'+d:v.trim()};
 var TIMEHOOKS=[];
 function simpleForm(id,cfg){
@@ -584,22 +584,28 @@ function simpleForm(id,cfg){
    <label>${cfg.nameLabel||'Your name'} <span class="req">*</span><input data-r="name" autocomplete="name"></label>
    <label>Mobile number <span class="req">*</span><input data-r="phone" type="tel" autocomplete="tel"></label>
    <label>${cfg.levelLabel||'Your DUPR or level'} <span class="req">*</span><select data-r="level"><option value="">Choose one</option><option>Under 3.0</option><option>3.0–3.49</option><option>3.5–3.99</option><option>4.0–4.49</option><option>4.5–4.99</option><option>5.0+</option><option>Unrated / not sure</option></select></label>
-   <label class="full" data-r="lnames">Names of everyone in your group <span class="req">*</span><textarea data-r="names" maxlength="500" placeholder="${cfg.namesHint||'One per line, with DUPR if you know it, e.g. Sam Lee 3.8'}"></textarea></label>
-   ${cfg.times?`<div class="full ctime">
+   <label class="full" data-r="lnames"><span data-r="nlab">Names of everyone in your group</span> <span class="req">*</span><textarea data-r="names" maxlength="500" placeholder="${cfg.namesHint||'One per line, with DUPR if you know it, e.g. Sam Lee 3.8'}"></textarea><span class="note" data-r="ncount" style="display:block;margin-top:6px"></span></label>
+   ${cfg.times?`<div class="full ctime" data-r="tbox">
     <span class="lab">When works for you? <span class="req">*</span></span>
-    <div class="chips" data-r="tmode"><button type="button" data-v="pick" aria-pressed="true">Pick an open time</button><button type="button" data-v="best" aria-pressed="false">Give me your best times</button></div>
+    <div class="chips" data-r="tmode" style="margin-bottom:4px"><button type="button" data-v="pick" aria-pressed="true">Pick an open time</button><button type="button" data-v="best" aria-pressed="false">Give me your best times</button></div>
     <div data-r="pickw"><p class="note" data-r="tnone" hidden style="margin:10px 0 0">No open times right now. Tap "Give me your best times" instead.</p><div class="days" data-r="cdays" style="margin-top:12px"></div><div class="times" data-r="ctimes"></div><p class="note" data-r="tsel" style="margin:10px 0 0"></p></div>
-    <label data-r="bestw" hidden style="margin-top:12px">Best days and times for your group<textarea data-r="best" maxlength="400" placeholder="e.g. Weekday evenings after 6, or Sunday mornings"></textarea></label>
+    <label data-r="bestw" hidden style="margin-top:12px">Your best days and times<textarea data-r="best" maxlength="400" placeholder="e.g. Weekday evenings after 6, or Sunday mornings"></textarea></label>
    </div>`:''}
-   ${cfg.avail?`<label class="full">Your best availability${cfg.avail==='req'?' <span class="req">*</span>':' (optional)'}<textarea data-r="avail" maxlength="400" placeholder="Days and times that usually work, e.g. Tue/Thu evenings after 6, Sunday mornings"></textarea></label>`:''}
+   ${cfg.avail?`<label class="full" data-r="availw">Your best availability${cfg.avail==='req'?' <span class="req">*</span>':' (optional)'}<textarea data-r="avail" maxlength="400" placeholder="Days and times that usually work, e.g. Tue/Thu evenings after 6, Sunday mornings"></textarea></label>`:''}
    <input data-r="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
   </form>
   <div class="btns"><a class="btn b" href="#" data-r="go" aria-disabled="true">Add your name and number</a></div>
   <div class="sent" data-r="sent" hidden></div>`;
+ const GMIN=cfg.gmin||4,GMAX=cfg.gmax||6,SELF=cfg.selfCounts!==false,OFF=SELF?1:0;
+ const nameList=()=>q('names').value.split(/\n+/).map(t=>t.trim()).filter(Boolean);
+ const total=()=>nameList().length+OFF;
+ const groupOk=()=>who==='solo'||(total()>=GMIN&&total()<=GMAX);
+ const rng=(a,b)=>a===b?String(a):a+' to '+b;
  const q=r=>box.querySelector(`[data-r="${r}"]`);let who=cfg.who||'solo',busy=false,tmode='pick',cday=null,cslot=null;
  try{const m=JSON.parse(localStorage.getItem(SK)||'null')||{};if(m['f-name'])q('name').value=m['f-name'];if(m['f-phone'])q('phone').value=m['f-phone'];if(m['f-level'])q('level').value=m['f-level'];}catch(e){}
- const timeOk=()=>(cfg.avail!=='req'||!!q('avail').value.trim())&&(!cfg.times||(tmode==='pick'?!!cslot:!!q('best').value.trim()));
- const ready=()=>q('name').value.trim()&&q('phone').value.replace(/\D/g,'').length>=10&&q('level').value&&(who==='solo'||q('names').value.trim())&&timeOk();
+ const mode=()=>who==='solo'?'best':tmode;
+ const timeOk=()=>groupOk()&&(cfg.avail!=='req'||!!q('avail').value.trim())&&(!cfg.times||(mode()==='pick'?!!cslot:!!q('best').value.trim()));
+ const ready=()=>q('name').value.trim()&&q('phone').value.replace(/\D/g,'').length>=10&&q('level').value&&groupOk()&&timeOk();
  const slotLabel=x=>{const p=parts(x.start);return `${dayLabel(p)}, ${clock(p.h,p.mi)}–${endOf(p,90)}`};
  const drawTimes=()=>{if(!cfg.times)return;const v=slots.filter(x=>(x.fit||90)>=90),days=[...new Set(v.map(x=>x.start.slice(0,10)))];
   if(cslot&&!v.includes(cslot))cslot=null;if(!days.includes(cday))cday=days[0]||null;
@@ -608,20 +614,25 @@ function simpleForm(id,cfg){
   q('ctimes').innerHTML=t.map(x=>{const p=parts(x.start);return `<button type="button" data-s="${x.start}" aria-pressed="${x===cslot}">${clock(p.h,p.mi)}<span>90 min</span></button>`}).join('');
   q('tnone').hidden=days.length>0;q('cdays').hidden=q('ctimes').hidden=!days.length;
   q('tsel').textContent=cslot?'Requested: '+slotLabel(cslot):'';upd();};
- const upd=()=>{q('lnames').hidden=q('gnote').hidden=who!=='group';const ok=ready(),g=q('go');g.setAttribute('aria-disabled',!ok);
-  g.textContent=ok?(who==='group'?'Send request for my group':'Send request'):!timeOk()&&q('name').value.trim()?(cfg.avail==='req'&&!q('avail').value.trim()?'Add your best availability':tmode==='pick'?'Pick a time, or give your best times':'Add your best times'):(who==='group'?'Add your name, number, level and group':'Add your name, number and level');};
+ const upd=()=>{const grp=who==='group',gok=groupOk(),n=total();q('lnames').hidden=q('gnote').hidden=!grp;
+  q('nlab').textContent=SELF?`Names of the other ${rng(GMIN-1,GMAX-1)} players`:`Names of all ${rng(GMIN,GMAX)} players`;
+  q('ncount').textContent=grp?(n<GMIN?`${n} of ${rng(GMIN,GMAX)} players so far${SELF?' (counting you)':''}. Add ${GMIN-n} more to see times.`:n>GMAX?`That's ${n} players. Max is ${GMAX}.`:`${n} players${SELF?' (counting you)':''}. Nice!`):'';
+  if(cfg.times){q('tbox').hidden=grp&&!gok;q('tmode').hidden=!grp;q('pickw').hidden=mode()!=='pick';q('bestw').hidden=mode()!=='best';}
+  if(cfg.avail)q('availw').hidden=grp&&!gok;
+  const ok=ready(),g=q('go');g.setAttribute('aria-disabled',!ok);
+  g.textContent=ok?(grp?'Send request for my group':'Send request'):(grp&&!gok&&q('name').value.trim()?(n<GMIN?`Add ${GMIN-n} more player${GMIN-n>1?'s':''} (${rng(GMIN,GMAX)} total)`:`Max ${GMAX} players`):!timeOk()&&q('name').value.trim()?(cfg.avail==='req'&&!q('avail').value.trim()?'Add your best availability':mode()==='pick'?'Pick a time, or give your best times':'Add your best times'):(grp?'Add your name, number, level and group':'Add your name, number and level'));};
  if(cfg.times){
-  q('tmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tmode=b.dataset.v;q('tmode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));q('pickw').hidden=tmode!=='pick';q('bestw').hidden=tmode!=='best';upd();});
+  q('tmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tmode=b.dataset.v;q('tmode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd();});
   q('cdays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cday=b.dataset.d;drawTimes();});
   q('ctimes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cslot=slots.find(x=>x.start===b.dataset.s)||null;drawTimes();});
   TIMEHOOKS.push(drawTimes);}
  q('who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.v;q('who').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd();});
  box.querySelector('form').addEventListener('input',upd);box.querySelector('form').addEventListener('change',upd);
  q('go').addEventListener('click',async e=>{e.preventDefault();if(busy||q('go').getAttribute('aria-disabled')==='true')return;
-  const names=q('names').value.split(/[\n,]+/).map(t=>t.trim()).filter(Boolean),x=cfg.extra?cfg.extra():{};
+  const names=nameList(),x=cfg.extra?cfg.extra():{};
   const d=Object.assign({name:q('name').value.trim(),phone:e164(q('phone').value),email:'',level:q('level').value,goals:'',length:'',slot:'',slot_id:'',location:'',
-   length:cfg.times?'90 min':'',slot:!cfg.times?'':tmode==='pick'&&cslot?slotLabel(cslot):'Best times: '+q('best').value.trim(),slot_id:cfg.times&&tmode==='pick'&&cslot?cslot.start:'',
-   players:who==='group'?`Group of ${names.length+1}: ${q('name').value.trim()} (signing up) + ${names.join(', ')}`:'Just me',backup:cfg.avail&&q('avail').value.trim()?q('avail').value.trim():''},x);
+   length:cfg.times?'90 min':'',slot:!cfg.times?'':mode()==='pick'&&cslot?slotLabel(cslot):'Best times: '+q('best').value.trim(),slot_id:cfg.times&&mode()==='pick'&&cslot?cslot.start:'',
+   players:who==='group'?(SELF?`Group of ${names.length+1}: ${q('name').value.trim()} (signing up) + ${names.join('; ')}`:`Group of ${names.length}: ${names.join('; ')} (signed up by ${q('name').value.trim()})`):'Just me',backup:cfg.avail&&q('avail').value.trim()?q('avail').value.trim():''},x);
   if(q('hp').value)d.website=q('hp').value;
   const g=q('go'),old=g.textContent;busy=true;g.textContent='Sending…';
   try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});const j=await r.json();if(!j.ok)throw 0;
@@ -629,13 +640,13 @@ function simpleForm(id,cfg){
   catch(err){g.textContent=old;q('sent').innerHTML='<p>Something went wrong sending. Please try again, or text me at (224) 288-0118.</p>';q('sent').hidden=false;}
   finally{busy=false;}});
  upd();}
-simpleForm('dc-box',{who:'group',times:true,extra:()=>({type:'Clinic request: Drill clinic',what:'a drill clinic'})});
-simpleForm('jr-box',{who:'group',times:true,nameLabel:'Your name (parent or player)',levelLabel:'Player\'s DUPR or level',namesHint:'Players\' names, ages and DUPR if known, one per line, e.g. Sam Lee (14, 3.5)',extra:()=>({type:'Clinic request: Junior clinic (ages 12-18)',what:'a junior clinic'})});
+simpleForm('dc-box',{who:'group',times:true,gmin:4,gmax:6,extra:()=>({type:'Clinic request: Drill clinic',what:'a drill clinic'})});
+simpleForm('jr-box',{who:'group',times:true,gmin:4,gmax:6,selfCounts:false,nameLabel:'Your name (parent or player)',levelLabel:'Player\'s DUPR or level',namesHint:'Players\' names, ages and DUPR if known, one per line, e.g. Sam Lee (14, 3.5)',extra:()=>({type:'Clinic request: Junior clinic (ages 12-18)',what:'a junior clinic'})});
 let plProg='Path to 4.0';
 $('pl-prog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;plProg=b.dataset.v;$('pl-prog').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
-simpleForm('pl-box',{avail:'req',extra:()=>({type:'Clinic list: '+plProg,slot:'Next series (waitlist)',what:plProg+' (next series list)'})});
+simpleForm('pl-box',{avail:'req',gmin:4,gmax:4,extra:()=>({type:'Clinic list: '+plProg,slot:'Next series (waitlist)',what:plProg+' (next series list)'})});
 const su={k:null,ser:''};
-simpleForm('su-box',{avail:'opt',extra:()=>{const P=PR[su.k],x=SERIES.find(z=>z.id===su.ser);return {type:'Clinic sign-up: '+P.name,length:'4 weeks x 90 min',slot:x?serLabel(x):'Next series (waitlist)',location:x?x.loc:'',what:P.name+(x?' (series starting '+fmtD(x.sessions[0])+')':' (next series list)')}}});
+simpleForm('su-box',{avail:'opt',gmin:4,gmax:4,extra:()=>{const P=PR[su.k],x=SERIES.find(z=>z.id===su.ser);return {type:'Clinic sign-up: '+P.name,length:'4 weeks x 90 min',slot:x?serLabel(x):'Next series (waitlist)',location:x?x.loc:'',what:P.name+(x?' (series starting '+fmtD(x.sessions[0])+')':' (next series list)')}}});
 function renderProg(k){
  const P=PR[k];su.k=k;
  $('pd-name').textContent=P.name;$('pd-sum').textContent=P.sum;$('pd-model').textContent=P.model;$('su-name').textContent=P.name;
