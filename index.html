@@ -267,8 +267,8 @@ footer a{color:#fff;font-weight:600}
     <h2>How I coach</h2>
     <div class="buckets">
       <div class="bucket"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d9f23c" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><h3>Private lessons</h3><p>One-on-one or small-group coaching built entirely around your game. We start with your goals and what's holding you back, then work on it with focused reps and live play.</p><ul><li>Solo, or bring up to 3 friends</li><li>90-minute sessions at Life Time North Shore, The Picklr Wheaton or your location</li><li>One-off sessions, or a weekly package for steady progress</li><li>A recap text after every lesson with what we worked on and homework</li></ul><a class="blink" href="#lessons">See what a lesson looks like at your level →</a><small>From $100/hr weekly · $120/hr one-offs</small></div>
-      <div class="bucket"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d9f23c" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/></svg></i><h3>Clinics and group sessions</h3><p>High-energy group training with a clear structure: about two-thirds drills, then competitive games that put the drills under pressure.</p><ul><li>Drill clinics for all levels, one-off or weekly with your group</li><li>Junior clinics for ages 12 to 18</li><li>Progression programs: 4 players, 4 weeks, building week to week toward 4.0, 4.5 or 5.0</li><li>Sign up solo or as a group. I set up a group chat to plan it</li></ul><small>Drill + junior $60/player · Progression $110/player</small></div>
-      <div class="bucket"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d9f23c" stroke-width="2.2" stroke-linecap="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg></i><h3>Program library</h3><p>A look inside each progression program before you join, so you know exactly what you're signing up for.</p><ul><li>Who each program is for and the level it targets</li><li>The theme of every week and what you'll be able to do by the end</li><li>A sample 90-minute session plan</li><li>Answers to common questions</li></ul><small>Path to 4.5 · Path to 5.0 · Path to 4.0 coming soon</small></div>
+      <div class="bucket"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d9f23c" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/></svg></i><h3>Clinics and group sessions</h3><p>High-energy group training with a clear structure: about two-thirds drills, then competitive games that put the drills under pressure.</p><ul><li>Drill clinics for all levels, one-off or weekly with your group</li><li>Junior clinics for ages 12 to 18</li><li>Progression programs: 4 players, 4 weeks, building week to week toward 4.0, 4.5 or 5.0</li><li>Sign up solo or as a group. I set up a group chat to plan it</li></ul><a class="blink" href="#groups">See what a clinic looks like →</a><small>Drill + junior $60/player · Progression $110/player</small></div>
+      <div class="bucket"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d9f23c" stroke-width="2.2" stroke-linecap="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg></i><h3>Program library</h3><p>A look inside each progression program before you join, so you know exactly what you're signing up for.</p><ul><li>Who each program is for and the level it targets</li><li>The theme of every week and what you'll be able to do by the end</li><li>A sample 90-minute session plan</li><li>Answers to common questions</li></ul><a class="blink" href="#programs">Browse the program library →</a><small>Path to 4.5 · Path to 5.0 · Path to 4.0 coming soon</small></div>
     </div>
   </div>
 </section>
@@ -461,6 +461,22 @@ footer a{color:#fff;font-weight:600}
     <div class="chips" id="lv-chips" role="group" aria-label="Level"></div>
     <div class="lvcard" id="lv-card"></div>
     <div class="btns" style="margin-top:24px"><a class="btn y" href="#book">Request a private lesson <span>see open times</span></a></div>
+  </div>
+</section>
+</main>
+
+<!-- SAMPLE CLINICS -->
+<main id="v-groups" class="view">
+<header class="band sub"><div class="wrap">
+  <a class="back" href="#">← Home</a>
+  <h1>What a clinic looks like</h1>
+  <p>Every clinic is planned around the group, but here's how a typical 90 minutes runs. About two-thirds drills, then competitive games that put the drills under pressure.</p>
+</div></header>
+<section class="band">
+  <div class="wrap">
+    <div class="chips" id="gr-chips" role="group" aria-label="Clinic type"></div>
+    <div class="lvcard" id="gr-card"></div>
+    <div class="btns" style="margin-top:24px"><a class="btn y" href="#clinics">Request a clinic or group session <span>see open clinics</span></a></div>
   </div>
 </section>
 </main>
@@ -703,13 +719,22 @@ const LV=[
  {k:'5.0',t:'5.0 player',goal:'Handle pace against high-level players and win with patterns, not just shots.',focus:['Create and convert advantages','Quality under pace','Control chaos','Compete and adapt'],
   rows:[['0-10','Warm-up','Figure 8 dinking: cross-court is your aggressive dink, straight ahead is your defensive one.'],['10-30','Create and convert','Don\'t hunt winners, create predictable balls. Cross-court figure 8 with speed-ups, counters and resets, then convert the next ball before the advantage disappears.'],['30-45','Quality under pace','Compact hands battles and 2 up / 2 back transition under pace. Speed should expose your technique, not destroy it.'],['45-65','Control chaos','Speed up, counter, reset. When you\'re attacked, absorb the pace and get back to neutral first. Defense is not losing.'],['65-90','Compete and adapt','Situational games from tight scores (8-8, 9-10). Scout the first rallies, name a target and a pattern, and make one adjustment per game.']],
   hw:'Write down 1 pattern to create offense, 1 to convert it, and 1 cue for handling pressure. Then train your biggest limitation.'}];
-let LVK='3.5';
-const renderLv=()=>{$('lv-chips').innerHTML=LV.map(x=>`<button type="button" data-k="${x.k}" aria-pressed="${x.k===LVK}">${x.t}</button>`).join('');
- const x=LV.find(z=>z.k===LVK);$('lv-card').innerHTML=`<h2>${x.t}</h2><p class="lvgoal">${esc(x.goal)}</p><div class="lvfocus">${x.focus.map(f=>`<span>${esc(f)}</span>`).join('')}</div>
- <table class="flow"><thead><tr><th>Min</th><th>Block</th><th>What we work on</th></tr></thead><tbody>${x.rows.map(([a,b,c])=>`<tr><td>${a}</td><td><b>${esc(b)}</b></td><td>${esc(c)}</td></tr>`).join('')}</tbody></table>
- <p class="lvhw"><b>Typical homework:</b> ${esc(x.hw)}</p><p class="note" style="margin-top:8px">After every lesson you get a recap text with what we worked on and your homework.</p>`;};
-$('lv-chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LVK=b.dataset.k;renderLv();});
-renderLv();
+const GR=[
+ {k:'drill',t:'Drill clinic',goal:'Focused reps on one or two skills, then games that make you use them. Built around your group\'s level.',focus:['All levels','4 to 6 players','90 minutes','About 2/3 drills, then games'],
+  rows:[['0-10','Warm-up','Dinks and volleys, rotating partners so everyone gets reps with each other.'],['10-30','Drill 1: the kitchen','Cross-court and straight-ahead dinking, then aggressive vs. defensive dinks at the group\'s level.'],['30-50','Drill 2: getting in','Third-shot drops and drives, then moving up to the kitchen together as a team.'],['50-60','Drill 3: hands','Blocking and countering hard balls. Compact swing, paddle out front.'],['60-90','Games','Competitive games with scoring rules that reward the shots we drilled.']],
+  note:'Topics change with the group. Tell me what you want to work on when you sign up.'},
+ {k:'junior',t:'Junior clinic',goal:'Fun, structured training for ages 12 to 18: solid fundamentals, smart habits and good sportsmanship.',focus:['Ages 12 to 18','4 to 6 players','90 minutes','Fundamentals + games'],
+  rows:[['0-10','Warm-up','Movement warm-up and a quick ball game to get everyone moving.'],['10-30','Fundamentals','Ready position, grip, and dinks you can control.'],['30-50','Serve, return, get in','Deep serves and returns, then third-shot drops and moving up to the kitchen.'],['50-60','Skills challenge','Target and streak challenges, like most dinks in a row or drops into a zone.'],['60-90','Games','King of the court and rotating-partner games. Play hard, call lines fairly, have fun.']],
+  note:'Parents can sign up for the whole group. I set up a group chat to plan it.'},
+ {k:'prog',t:'Progression program',goal:'Four players, four weeks, one goal: the next level. Each session builds on the week before.',focus:['Exactly 4 players','4 weekly sessions','90 minutes','Path to 4.0, 4.5 or 5.0'],
+  rows:[['0-10','Warm-up + recap','Dinks and volleys, plus a quick recap of last week\'s theme.'],['10-30','This week\'s theme','The core drill for the week, for example creating advantages, handling pace or controlling chaos.'],['30-45','Add pressure','The same skill, faster and less predictable, so it holds up in real points.'],['45-65','Live drill','2 up / 2 back and transition-zone play with the coach feeding hard and easy balls.'],['65-90','Situational games','Games from set scores that reward the week\'s theme, plus one adjustment per game.']],
+  note:'See every week\'s theme and a full sample session in the program library.',link:['#programs','Browse the program library →']}];
+const mkSample=(chips,card,data,key,foot)=>{let K=key;const r=()=>{$(chips).innerHTML=data.map(x=>`<button type="button" data-k="${x.k}" aria-pressed="${x.k===K}">${x.t}</button>`).join('');
+ const x=data.find(z=>z.k===K);$(card).innerHTML=`<h2>${x.t}</h2><p class="lvgoal">${esc(x.goal)}</p><div class="lvfocus">${x.focus.map(f=>`<span>${esc(f)}</span>`).join('')}</div>
+ <table class="flow"><thead><tr><th>Min</th><th>Block</th><th>What we work on</th></tr></thead><tbody>${x.rows.map(([a,b,c])=>`<tr><td>${a}</td><td><b>${esc(b)}</b></td><td>${esc(c)}</td></tr>`).join('')}</tbody></table>${foot(x)}`;};
+ $(chips).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;K=b.dataset.k;r();});r();};
+mkSample('lv-chips','lv-card',LV,'3.5',x=>`<p class="lvhw"><b>Typical homework:</b> ${esc(x.hw)}</p><p class="note" style="margin-top:8px">After every lesson you get a recap text with what we worked on and your homework.</p>`);
+mkSample('gr-chips','gr-card',GR,'drill',x=>`<p class="lvhw">${esc(x.note)}${x.link?` <a class="blink" href="${x.link[0]}">${x.link[1]}</a>`:''}</p>`);
 /* hero: anchor photo to the coach card so his hand/foot sit just left of it and paddle/ball stay above it */
 const heroFit=()=>{const h=document.querySelector('.hero.photo'),c=h&&h.querySelector('.hbio');if(!h||!c)return;
  if(innerWidth<=1100){c.style.marginTop='';h.style.removeProperty('--imgx');return;}
@@ -734,7 +759,7 @@ const renderRes=()=>{const fmtM=d=>{if(!d)return '';const [y,m,dd]=d.split('-');
   <td>${esc(r.event)}</td><td>${(Array.isArray(r.place)?r.place:[[r.place,r.medal]]).map(([t,m])=>`<span class="rplace ${esc(m||'')}">${esc(t)}</span>`).join('<br>')}</td><td>${fmtM(r.date)}</td></tr>`).join('')}</tbody></table>`:'<p>Results coming soon.</p>';};
 renderRes();
 
-const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/);const v=pm?'prog':['drill','junior','plist','progression'].includes(h)?'clinics':['book','clinics','programs','lessons','results'].includes(h)?h:'home';
+const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/);const v=pm?'prog':['drill','junior','plist','progression'].includes(h)?'clinics':['book','clinics','programs','lessons','groups','results'].includes(h)?h:'home';
  if(pm)renderProg(pm[1]);
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
  if(v==='clinics')setTab(h==='plist'?'progression':['drill','junior','progression'].includes(h)?h:CT);
