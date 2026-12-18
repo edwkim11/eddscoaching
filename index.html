@@ -542,7 +542,7 @@ const PR={
     ['65-90','Games','Live games. When attacked, neutralize first, then go back to your Week 1 and 2 patterns.']]],
   cues:['Defense is not losing','Absorb, don\'t add','Reset first, attack second','Split, stop, then move','Compact and early']}
 };
-const PRFMT='4 weeks · one 90-minute session a week',PRSIZE='Small group, up to 8 players';
+const PRFMT='4 weeks · one 90-minute session a week',PRSIZE='4 players (4-to-1 coaching ratio)',PRPRICE='$110 per player per session';
 let SERIES=[];  /* from clinics.json (built from EC Calendar "Path to X Session N" events) */
 const fmtD=s=>{const p=parts(s);return `${DOW[p.dow]} ${MON[p.m-1]} ${p.dd}`};
 const fmtT=s=>{const p=parts(s);return clock(p.h,p.mi)};
@@ -551,7 +551,7 @@ const nextFor=k=>SERIES.filter(x=>x.key===k);
 function renderClin(){
  const card=(k,lvl,n,d)=>{const nx=k?nextFor(k):[];const when=nx.length?`<b>Next series:</b> starts ${fmtD(nx[0].sessions[0])}, ${fmtT(nx[0].sessions[0])} at ${esc(nx[0].loc)}`:'<b>Next series:</b> dates coming soon';
   const acts=k?`<a href="#p-${k}">See the program →</a><a href="#p-${k}-join">${nx.length?'Sign up':'Join the list'} →</a>`:`<a href="#plist">Join the list →</a>`;
-  return `<div class="prog"><span class="lvl">${lvl}</span><h3>${n}</h3><p>${d}</p><div class="next">${when}</div><span style="color:var(--mute);font-size:14px">${PRFMT} · ${PRSIZE}</span><div class="acts">${acts}</div></div>`};
+  return `<div class="prog"><span class="lvl">${lvl}</span><h3>${n}</h3><p>${d}</p><div class="next">${when}</div><span style="color:var(--mute);font-size:14px">${PRFMT} · ${PRSIZE} · ${PRPRICE}</span><div class="acts">${acts}</div></div>`};
  $('clin').innerHTML=card(null,'3.5 to 4.0','Path to 4.0','For 3.5 players ready to be a steady 4.0. Drops, dinks, resets and patience.')+
   card('45',PR['45'].lvl,'Path to 4.5','For 4.0 players. Speed-ups, counters, transition defense and point building.')+
   card('50',PR['50'].lvl,'Path to 5.0','For 4.5 players. Advantage play, quality under pace and composure in fast exchanges.');
@@ -562,8 +562,8 @@ const FLOW=[['0-10','Warm-up','Dinks and volleys to get loose, with a focus cue 
 const flowRows=f=>f.map(([a,b,c])=>`<tr><td>${a}</td><td><b>${b}</b></td><td>${c}</td></tr>`).join('');
 const factRows=f=>f.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
 $('dc-flow').innerHTML=$('jr-flow').innerHTML=flowRows(FLOW);
-$('dc-facts').innerHTML=factRows([['Level','All levels'],['Length','90 minutes'],['Price','$55 per player'],['Group size','6-player minimum'],['Schedule','One-off, or weekly with a set group']]);
-$('jr-facts').innerHTML=factRows([['Ages','12 to 18'],['Length','90 minutes'],['Price','$55 per player'],['Group size','6-player minimum'],['Schedule','One-off, or weekly with a set group']]);
+$('dc-facts').innerHTML=factRows([['Level','All levels'],['Length','90 minutes'],['Price','$60 per player'],['Group size','6-player minimum'],['Schedule','One-off, or weekly with a set group']]);
+$('jr-facts').innerHTML=factRows([['Ages','12 to 18'],['Length','90 minutes'],['Price','$60 per player'],['Group size','6-player minimum'],['Schedule','One-off, or weekly with a set group']]);
 const e164=v=>{const d=v.replace(/\D/g,'');return d.length===10?'+1'+d:d.length===11&&d[0]==='1'?'+'+d:v.trim()};
 var TIMEHOOKS=[];
 function simpleForm(id,cfg){
@@ -635,7 +635,7 @@ function renderProg(k){
  $('pd-flow').innerHTML=P.sample[2].map(([a,b,c])=>`<tr><td>${a}</td><td><b>${esc(b)}</b></td><td>${esc(c)}</td></tr>`).join('');
  $('pd-cues').innerHTML=P.cues.map(c=>`<span>${esc(c)}</span>`).join('');
  const nx=nextFor(k);
- $('pd-facts').innerHTML=[['Level',P.lvl],['Who it\'s for',P.who],['Format',PRFMT],['Group size',PRSIZE],['Next series',nx.length?`Starts ${fmtD(nx[0].sessions[0])} at ${nx[0].loc}`:'Dates coming soon. Join the list.'],['Price','Shared when I confirm your spot']].map(([a,b])=>`<div><small>${a}</small><b>${esc(b)}</b></div>`).join('');
+ $('pd-facts').innerHTML=[['Level',P.lvl],['Who it\'s for',P.who],['Format',PRFMT],['Group size',PRSIZE],['Next series',nx.length?`Starts ${fmtD(nx[0].sessions[0])} at ${nx[0].loc}`:'Dates coming soon. Join the list.'],['Price',PRPRICE]].map(([a,b])=>`<div><small>${a}</small><b>${esc(b)}</b></div>`).join('');
  $('pd-jump').href='#p-'+k+'-join';
  const opts=nx.map(x=>[x.id,`Starts ${fmtD(x.sessions[0])}`,`${x.sessions.map(fmtD).join(' · ')} · ${fmtT(x.sessions[0])}${x.endTime?'–'+x.endTime:''} · ${x.loc}`]).concat([['list','Next series (put me on the list)','I\'ll text you as soon as dates are set']]);
  if(!opts.some(o=>o[0]===su.ser))su.ser=opts[0][0];
