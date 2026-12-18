@@ -484,14 +484,12 @@ const $=id=>document.getElementById(id);
 
 /* static content */
 const progs=[
- ['All levels','Private coaching','One-on-one or with a partner. A plan built around your game, with a recap and homework after every session.','#book','See open times'],
- ['3.0 to 4.0','Path to 4.0','Build the foundation: consistent drops, a reliable kitchen game and smarter shot selection.','#clinics','Clinic details'],
+ ['3.5 to 4.0','Path to 4.0','Build the foundation: consistent drops, a reliable kitchen game and smarter shot selection.','#clinics','Clinic details'],
  ['4.0 to 4.5','Path to 4.5','Handle pace, win the transition zone and start constructing points on purpose.','#p-45','See the program'],
  ['4.5 to 5.0','Path to 5.0','Create and convert advantages, stay solid under pace and control chaotic hands battles.','#p-50','See the program'],
- ['All levels','Drill clinics','High-rep drill sessions that finish with competitive games. All levels. One-off or weekly with your group.','#drill','See the format'],
- ['Group','PB Academy','Ongoing evening training sessions for players who want regular reps and coaching.',T,'Ask about Academy'],
+ ['All levels · Custom','Drill clinics','High-rep drill sessions that finish with competitive games. Open to all levels, or custom-built around your group\'s level and goals. One-off or weekly.','#drill','See the format'],
  ['Ages 12 to 18','Junior clinics','Drill-heavy clinics that finish with competitive games, for players 12 to 18. Parents kept in the loop.','#junior','See the format'],
- ['Competitive','Tournament training','Game plans, pressure reps and match strategy for players getting ready to compete.',T,'Request info'],
+ ['Competitive','Tournament training','Train like it\'s match day. Sessions replicate tournament pressure as closely as possible with scored games, pressure points and real consequences. We talk through handling nerves and tightness, and build your strategy and game plan for competition.','#book','Request a session'],
  ['Remote','Online coaching and match analysis','Send your match video and get a breakdown of patterns, decisions and what to drill next.',T,'Request info']];
 const ext=h=>h.startsWith('http')?' target="_blank" rel="noopener"':'';
 $('progs').innerHTML=progs.map(([l,n,d,h,c])=>`<div class="prog"><span class="lvl">${l}</span><h3>${n}</h3><p>${d}</p><a href="${h}"${ext(h)}>${c} →</a></div>`).join('');
