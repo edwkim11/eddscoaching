@@ -194,7 +194,9 @@ footer a{color:#fff;font-weight:600}
 .rt button{background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;border:2px solid var(--line);text-align:left;cursor:pointer;font-family:Barlow,sans-serif;min-height:44px}
 .rt button[aria-pressed=true]{border-color:var(--blue2);background:var(--blue2);color:#fff}
 .rt button[aria-pressed=true] big,.rt button[aria-pressed=true] span{color:#fff}
-.sent{margin-top:20px;padding:18px;border-radius:16px;background:var(--bg);border:2px solid var(--blue2)}.sent h3{margin:0 0 6px}.gobox{display:flex;flex-direction:column;gap:4px;max-width:340px}.gonote{font-size:13px;line-height:1.3;opacity:.85}.ploc{margin-top:12px}.me{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}.me label{display:block}.me [hidden]{display:none!important}.me .full{grid-column:1/-1}.me input,.me select,.me textarea{width:100%;min-height:48px;font:16px Barlow,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}.me textarea{min-height:84px;resize:vertical}.me input:focus,.me select:focus,.me textarea:focus{outline:none;border-color:var(--blue2)}.req{color:var(--blue2)}.ploc input{width:100%;min-height:48px;font:16px Barlow,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.sent{margin-top:20px;padding:18px;border-radius:16px;background:var(--bg);border:2px solid var(--blue2)}.sent h3{margin:0 0 6px}.gobox{display:flex;flex-direction:column;gap:4px;max-width:340px}.gonote{font-size:13px;line-height:1.3;opacity:.85}.ploc{margin-top:12px}.me{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}.me label{display:block}.me [hidden]{display:none!important}.me .full{grid-column:1/-1}.me input,.me select,.me textarea{width:100%;min-height:48px;font:16px Barlow,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}.me textarea{min-height:84px;resize:vertical}
+.pnames{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 12px;margin-top:6px}.pnames label{display:flex;align-items:center;gap:8px}.pnames .pn{flex:0 0 26px;height:26px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute)}.pnames input{margin-top:0}
+.addp{margin-top:10px;background:none;border:2px dashed var(--line);border-radius:12px;padding:9px 16px;font:600 15px Barlow,sans-serif;color:var(--blue2);cursor:pointer}.addp:hover{border-color:var(--blue2)}.me input:focus,.me select:focus,.me textarea:focus{outline:none;border-color:var(--blue2)}.req{color:var(--blue2)}.ploc input{width:100%;min-height:48px;font:16px Barlow,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .rt b{display:block;font:800 22px "Barlow Condensed"}
 .rt big{font:800 30px "Barlow Condensed";color:var(--blue2)}
 .rt span{display:block;color:var(--mute);font-size:14px}
@@ -584,7 +586,7 @@ function simpleForm(id,cfg){
    <label>${cfg.nameLabel||'Your name'} <span class="req">*</span><input data-r="name" autocomplete="name"></label>
    <label>Mobile number <span class="req">*</span><input data-r="phone" type="tel" autocomplete="tel"></label>
    <label>${cfg.levelLabel||'Your DUPR or level'} <span class="req">*</span><select data-r="level"><option value="">Choose one</option><option>Under 3.0</option><option>3.0–3.49</option><option>3.5–3.99</option><option>4.0–4.49</option><option>4.5–4.99</option><option>5.0+</option><option>Unrated / not sure</option></select></label>
-   <label class="full" data-r="lnames"><span data-r="nlab">Names of everyone in your group</span> <span class="req">*</span><textarea data-r="names" maxlength="500" placeholder="${cfg.namesHint||'One per line, with DUPR if you know it, e.g. Sam Lee 3.8'}"></textarea><span class="note" data-r="ncount" style="display:block;margin-top:6px"></span></label>
+   <div class="full" data-r="lnames"><span class="lab" style="display:block;margin:0"><span data-r="nlab">Names of everyone in your group</span> <span class="req">*</span></span><div class="pnames" data-r="nbox"></div><button type="button" class="addp" data-r="addp">+ Add player</button><span class="note" data-r="ncount" style="display:block;margin-top:6px"></span></div>
    ${cfg.times?`<div class="full ctime" data-r="tbox">
     <span class="lab">When works for you? <span class="req">*</span></span>
     <div class="chips" data-r="tmode" style="margin-bottom:4px"><button type="button" data-v="pick" aria-pressed="true">Pick an open time</button><button type="button" data-v="best" aria-pressed="false">Give me your best times</button></div>
@@ -597,11 +599,16 @@ function simpleForm(id,cfg){
   <div class="btns"><a class="btn b" href="#" data-r="go" aria-disabled="true">Add your name and number</a></div>
   <div class="sent" data-r="sent" hidden></div>`;
  const GMIN=cfg.gmin||4,GMAX=cfg.gmax||6,SELF=cfg.selfCounts!==false,OFF=SELF?1:0;
- const nameList=()=>q('names').value.split(/\n+/).map(t=>t.trim()).filter(Boolean);
+ const nameList=()=>[...q('nbox').querySelectorAll('input')].map(t=>t.value.trim()).filter(Boolean);
+ const NMAX=GMAX-OFF,NSTART=Math.min(5,NMAX),PH=cfg.boxHint||'Name, DUPR if known';
+ const addBox=()=>{const b=q('nbox'),n=b.children.length;if(n>=NMAX)return;const w=document.createElement('label');w.innerHTML=`<span class="pn">${n+1+OFF}</span><input maxlength="80" placeholder="${n===0?(cfg.boxEx||'e.g. Sam Lee 3.8'):PH}">`;b.appendChild(w);q('addp').hidden=b.children.length>=NMAX;};
+
  const total=()=>nameList().length+OFF;
  const groupOk=()=>who==='solo'||(total()>=GMIN&&total()<=GMAX);
  const rng=(a,b)=>a===b?String(a):a+' to '+b;
  const q=r=>box.querySelector(`[data-r="${r}"]`);let who=cfg.who||'solo',busy=false,tmode='pick',cday=null,cslot=null;
+ for(let i=0;i<NSTART;i++)addBox();
+ q('addp').addEventListener('click',()=>{addBox();const l=q('nbox').lastElementChild;l&&l.querySelector('input').focus();upd();});
  try{const m=JSON.parse(localStorage.getItem(SK)||'null')||{};if(m['f-name'])q('name').value=m['f-name'];if(m['f-phone'])q('phone').value=m['f-phone'];if(m['f-level'])q('level').value=m['f-level'];}catch(e){}
  const mode=()=>who==='solo'?'best':tmode;
  const timeOk=()=>groupOk()&&(cfg.avail!=='req'||!!q('avail').value.trim())&&(!cfg.times||(mode()==='pick'?!!cslot:!!q('best').value.trim()));
@@ -641,7 +648,7 @@ function simpleForm(id,cfg){
   finally{busy=false;}});
  upd();}
 simpleForm('dc-box',{who:'group',times:true,gmin:4,gmax:6,extra:()=>({type:'Clinic request: Drill clinic',what:'a drill clinic'})});
-simpleForm('jr-box',{who:'group',times:true,gmin:4,gmax:6,selfCounts:false,nameLabel:'Your name (parent or player)',levelLabel:'Player\'s DUPR or level',namesHint:'Players\' names, ages and DUPR if known, one per line, e.g. Sam Lee (14, 3.5)',extra:()=>({type:'Clinic request: Junior clinic (ages 12-18)',what:'a junior clinic'})});
+simpleForm('jr-box',{who:'group',times:true,gmin:4,gmax:6,selfCounts:false,nameLabel:'Your name (parent or player)',boxHint:'Name, age, DUPR',boxEx:'e.g. Sam Lee, 14, 3.5',levelLabel:'Player\'s DUPR or level',namesHint:'Players\' names, ages and DUPR if known, one per line, e.g. Sam Lee (14, 3.5)',extra:()=>({type:'Clinic request: Junior clinic (ages 12-18)',what:'a junior clinic'})});
 let plProg='Path to 4.0';
 $('pl-prog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;plProg=b.dataset.v;$('pl-prog').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
 simpleForm('pl-box',{avail:'req',gmin:4,gmax:4,extra:()=>({type:'Clinic list: '+plProg,slot:'Next series (waitlist)',what:plProg+' (next series list)'})});
