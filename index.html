@@ -694,7 +694,7 @@ const RESULTS=[
  {date:'2026-11-14',tournament:'Life Time Chicago Fall Classic (MoneyBall 5.0+)',url:'https://brackets.pickleballtournaments.com/tournaments/55d3e8a6-ea1f-419d-bff4-bc4b0677fca6/events/C4F7F91F-9D48-4224-B5F6-8AF20CB1BF76/standings',event:"Men's Doubles (with Kevin Ho)",place:'4th place',medal:'',photo:'results/lifetime-mens-doubles-4th.jpg',fit:'wide'},
  {date:'2026-11-14',tournament:'Elite Pickleball Proton Sponsorship Series',url:'https://bracketmesh.com/elitepickleball/tournaments/11-elite-pickleball-sponsorship-series-5-0?tab=Live+Center',event:'5.0+ division',place:'3rd place',medal:'bronze',photo:'results/elite-proton-5-0-3rd.jpg',pos:'50% 30%'}];
 const MEDAL={gold:'🥇',silver:'🥈',bronze:'🥉'};
-const renderRes=()=>{const fmtM=d=>{if(!d)return '';const [y,m,dd]=d.split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][(+m||1)-1]+(dd?' '+(+dd)+',':'')+' '+y};
+const renderRes=()=>{const fmtM=d=>{if(!d)return '';const [y,m,dd]=d.split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][(+m||1)-1]+' '+y};
  RESULTS.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  $('res').innerHTML=RESULTS.length?`<table class="restbl"><thead><tr><th></th><th>Tournament</th><th>Event</th><th>Result</th><th>Date</th></tr></thead><tbody>${RESULTS.map(r=>`<tr>
   <td class="rpic">${r.photo?`<a href="${esc(r.photo)}" target="_blank" rel="noopener"><img class="${esc(r.fit||'')}" src="${esc(r.photo)}"${r.pos?` style="object-position:${esc(r.pos)}"`:''} alt="Medal photo from ${esc(r.tournament)}" loading="lazy"></a>`:`<span class="rmed ${esc(r.medal||'')}">${MEDAL[r.medal]||'🏓'}</span>`}</td>
