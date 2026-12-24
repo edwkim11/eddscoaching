@@ -470,14 +470,14 @@ footer a{color:#fff;font-weight:600}
 <header class="band sub"><div class="wrap">
   <a class="back" href="#">← Home</a>
   <h1>Upcoming clinics</h1>
-  <p>Clinics on the calendar that you can join. Life Time members and non-members can both request a spot: send your name and number and I'll text you to confirm the details.</p>
+  <p>Clinics on the calendar that you can join. <b>Life Time members:</b> sign up directly in the Life Time app, no need to request here. <b>Non-members:</b> request a spot below with your name and number, and I'll text you the details to confirm.</p>
 </div></header>
 <section class="band">
   <div class="wrap">
     <div class="grid" id="uc-list"></div>
     <div class="panel" id="uc-form" style="margin-top:24px">
       <h3 style="margin-top:0">Request a spot</h3>
-      <p style="color:var(--mute);margin:0 0 8px">Pick a clinic, or ask to hear about the next ones. I'll text you to confirm.</p>
+      <p style="color:var(--mute);margin:0 0 8px">For non-members. Life Time members, please sign up in the Life Time app. Pick a clinic, or ask to hear about the next ones, and I'll text you to confirm.</p>
       <span class="lab">Which clinic?</span>
       <div class="chips" id="uc-pick"></div>
       <div id="uc-box"></div>
@@ -826,10 +826,10 @@ const TYPE={one:'Single session',pkg:'Weekly package (3 lessons paid upfront)'};
 const LEN={90:'90 minutes',120:'2 hours'};
 /* upcoming clinics: add a row per scheduled clinic; past ones hide on their own */
 const UPCOMING=[
- {id:'adt-1228',date:'2026-12-28',start:'18:00',end:'19:30',title:'Aggressive vs. Defensive Thinking',loc:'Life Time North Shore',level:'DUPR 3.5 to 4.0',
+ {id:'adt-1228',date:'2026-12-28',start:'18:00',end:'19:30',title:'Aggressive vs. Defensive Thinking',loc:'Life Time North Shore',level:'DUPR 3.5 to 4.0',pm:30,pn:45,
   sum:'Learn when to attack and when to stay patient, so you stop giving away points on the wrong ball.',
   cover:['Reading the ball: when to speed up, when to reset','Aggressive vs. defensive dinks','Staying calm when you get attacked','Games that reward smart choices']},
- {id:'3sd-1229',date:'2026-12-29',start:'18:00',end:'19:30',title:'Third Shot Drop and Drive',loc:'Life Time North Shore',level:'DUPR 3.5 to 4.0',
+ {id:'3sd-1229',date:'2026-12-29',start:'18:00',end:'19:30',title:'Third Shot Drop and Drive',loc:'Life Time North Shore',level:'DUPR 3.5 to 4.0',pm:30,pn:45,
   sum:'Get to the kitchen more often by knowing which third shot to hit and hitting it well.',
   cover:['Third-shot drop technique and targets','When to drive instead of drop','Following a drive with a drop','Moving up through the transition zone']}];
 let ucJump=false,ucSel='';
@@ -844,12 +844,12 @@ $('uc-list').innerHTML=ucLive.length?ucLive.map(c=>{const p=parts(c.date+'T'+c.s
  <p>${esc(c.sum)}</p>
  <div class="uc-meta"><div><small>When</small><b>${esc(ucWhen(c).split(', ')[1])}</b></div><div><small>Length</small><b>${ucMins(c)} minutes</b></div><div style="grid-column:1/-1"><small>Where</small><b>${esc(c.loc)}</b></div><div style="grid-column:1/-1"><small>Price</small><b>Pricing details texted on request</b></div></div>
  <div><b style="font-size:15px">What we'll cover</b><ul>${c.cover.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
- <a class="btn b" href="#upcoming" data-uc="${c.id}">Request a spot</a>
+ <a class="btn b" href="#upcoming" data-uc="${c.id}">Request a spot (non-members)</a><p style="margin:8px 0 0;font-size:13.5px;color:var(--mute);text-align:center">Life Time member? Sign up in the Life Time app.</p>
 </article>`}).join(''):`<div class="uc-none"><h3 style="margin-top:0">No clinics on the calendar right now</h3><p style="color:var(--mute);margin:0">New clinics show up here as soon as they're scheduled. Leave your name and number below and you'll hear first.</p></div>`;
 ucPickDraw();
 $('uc-pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ucSel=b.dataset.v;ucPickDraw();});
 $('uc-list').addEventListener('click',e=>{const a=e.target.closest('[data-uc]');if(!a)return;e.preventDefault();ucSel=a.dataset.uc;ucPickDraw();$('uc-form').scrollIntoView({behavior:'smooth'});});
-simpleForm('uc-box',{gmin:2,gmax:6,extra:()=>{const c=ucLive.find(z=>z.id===ucSel);return c?{type:'Clinic sign-up: '+c.title,length:ucMins(c)+' min',slot:ucWhen(c),slot_id:c.date+'T'+c.start,location:c.loc,what:c.title+' on '+ucWhen(c)}:{type:'Clinic list: Upcoming clinics',slot:'Future clinics (notify me)',what:'news about future clinics'}}});
+simpleForm('uc-box',{gmin:2,gmax:6,extra:()=>{const c=ucLive.find(z=>z.id===ucSel);return c?{uc:'1',price_m:String(c.pm||''),price_n:String(c.pn||''),what_title:c.title,type:'Clinic sign-up: '+c.title,length:ucMins(c)+' min',slot:ucWhen(c),slot_id:c.date+'T'+c.start,location:c.loc,what:c.title+' on '+ucWhen(c)}:{type:'Clinic list: Upcoming clinics',slot:'Future clinics (notify me)',what:'news about future clinics'}}});
 const ME=[['name','f-name'],['phone','f-phone'],['level','f-level'],['goals','f-goals'],['backup','f-backup']];
 const PN=()=>[2,3,4].filter(n=>n<=st.grp).map(n=>'f-p'+n);
 const ready=()=>['f-name','f-phone','f-level','f-goals',...PN()].every(id=>$(id).value.trim())&&$('f-phone').value.replace(/\D/g,'').length>=10;
