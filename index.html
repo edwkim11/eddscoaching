@@ -33,7 +33,7 @@ nav .links{display:flex;gap:4px;overflow-x:auto}
 nav .links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
 nav .links a:hover{background:rgba(255,255,255,.14)}
 nav .ns{display:none}
-@media(max-width:640px){nav{flex-wrap:wrap;row-gap:2px;padding-bottom:6px}nav .links{width:100%;margin:0 -8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}nav .links::-webkit-scrollbar{display:none}nav .links a{padding:7px 7px;font-size:14.5px}nav .links{gap:0;justify-content:space-between}nav .nl{display:none}nav .ns{display:inline}}
+@media(max-width:640px){nav{flex-wrap:wrap;row-gap:2px;padding-bottom:6px}nav .links{width:100%;margin:0 -8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}nav .links::-webkit-scrollbar{display:none}nav .links a{padding:7px 4px;font-size:13.5px}nav .links{gap:0;justify-content:space-between}nav .nl{display:none}nav .ns{display:inline}}
 
 .hero,.sub{background:radial-gradient(60% 80% at 88% 10%,rgba(56,112,230,.55),transparent 70%),radial-gradient(50% 70% at 0% 100%,rgba(35,84,190,.5),transparent 70%),linear-gradient(160deg,#10296b,#081639 75%);position:relative;overflow:hidden}
 .hero::before,.sub::before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at 92% 110%,transparent 0 46px,rgba(255,255,255,.06) 46px 48px);}
@@ -222,6 +222,21 @@ footer a{color:#fff;font-weight:600}
 .times button[aria-pressed=true]{border-color:var(--blue2);background:var(--blue2);color:#fff}
 .times button[aria-pressed=true] span{color:#e6efff}
 .panel{background:var(--card);border-radius:20px;padding:20px}
+.uc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.uc-top{display:flex;gap:14px;align-items:center}
+.uc-date{flex:none;width:64px;text-align:center;background:var(--blue);color:#fff;border-radius:14px;padding:8px 0 6px;line-height:1}
+.uc-date small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ball)}
+.uc-date b{display:block;font:800 30px "Barlow Condensed";margin:2px 0}
+.uc-date span{display:block;font-size:12px;font-weight:600;color:#dfe9fb}
+.uc h3{margin:0;font-size:22px;line-height:1.2}
+.uc-lvl{display:inline-block;margin-top:6px;background:var(--ball);color:var(--ballink);font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
+.uc-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.uc-meta div{background:var(--bg);border-radius:12px;padding:10px 12px}.uc-meta small{display:block;color:var(--mute);font-size:13px}.uc-meta b{font-size:15px}
+.uc p{margin:0;color:var(--mute)}
+.uc ul{margin:0;padding-left:20px}.uc li{margin:3px 0}
+.uc .btn{margin-top:auto;min-height:50px;font-size:17px;justify-content:center}
+.uc-none{background:var(--card);border-radius:20px;padding:22px}
+
 .empty{background:var(--card);border-radius:20px;padding:28px;text-align:center}
 .empty p{color:var(--mute);max-width:46ch;margin:8px auto 16px}
 .bar{position:sticky;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px))}
@@ -244,7 +259,7 @@ footer a{color:#fff;font-weight:600}
 
 <nav aria-label="Main">
   <b class="brand"><a href="#" style="text-decoration:none">Eddie Kim - Pickleball Pro and Pickleball Coach</a></b>
-  <div class="links"><a href="#home">Home</a><a href="#book"><span class="nl">Private lessons</span><span class="ns">Lessons</span></a><a href="#clinics">Clinics</a><a href="#programs"><span class="nl">Program library</span><span class="ns">Programs</span></a><a href="#results" id="nav-results"><span class="nl">Tournament Results</span><span class="ns">Results</span></a></div>
+  <div class="links"><a href="#home">Home</a><a href="#book"><span class="nl">Private lessons</span><span class="ns">Lessons</span></a><a href="#clinics">Clinics</a><a href="#upcoming"><span class="nl">Upcoming Clinics</span><span class="ns">Upcoming</span></a><a href="#programs"><span class="nl">Program library</span><span class="ns">Programs</span></a><a href="#results" id="nav-results"><span class="nl">Tournament Results</span><span class="ns">Results</span></a></div>
 </nav>
 
 <!-- HOME -->
@@ -446,6 +461,27 @@ footer a{color:#fff;font-weight:600}
 <section class="band">
   <div class="wrap">
     <div class="res" id="res"></div>
+  </div>
+</section>
+</main>
+
+<!-- UPCOMING CLINICS -->
+<main id="v-upcoming" class="view">
+<header class="band sub"><div class="wrap">
+  <a class="back" href="#">← Home</a>
+  <h1>Upcoming clinics</h1>
+  <p>Clinics on the calendar that you can join. Life Time members and non-members can both request a spot: send your name and number and I'll text you to confirm the details.</p>
+</div></header>
+<section class="band">
+  <div class="wrap">
+    <div class="grid" id="uc-list"></div>
+    <div class="panel" id="uc-form" style="margin-top:24px">
+      <h3 style="margin-top:0">Request a spot</h3>
+      <p style="color:var(--mute);margin:0 0 8px">Pick a clinic, or ask to hear about the next ones. I'll text you to confirm.</p>
+      <span class="lab">Which clinic?</span>
+      <div class="chips" id="uc-pick"></div>
+      <div id="uc-box"></div>
+    </div>
   </div>
 </section>
 </main>
@@ -762,11 +798,11 @@ const renderRes=()=>{const fmtM=d=>{if(!d)return '';const [y,m,dd]=d.split('-');
   <td>${esc(r.event)}</td><td>${(Array.isArray(r.place)?r.place:[[r.place,r.medal]]).map(([t,m])=>`<span class="rplace ${esc(m||'')}">${esc(t)}</span>`).join('<br>')}</td><td>${fmtM(r.date)}</td></tr>`).join('')}</tbody></table>`:'<p>Results coming soon.</p>';};
 renderRes();
 
-const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/);const v=pm?'prog':['drill','junior','plist','progression'].includes(h)?'clinics':['book','clinics','programs','lessons','groups','results'].includes(h)?h:'home';
+const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/);const v=pm?'prog':['drill','junior','plist','progression'].includes(h)?'clinics':['book','clinics','programs','lessons','groups','results','upcoming'].includes(h)?h:'home';
  if(pm)renderProg(pm[1]);
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
  if(v==='clinics')setTab(h==='plist'?'progression':['drill','junior','progression'].includes(h)?h:CT);
- if(pm&&pm[2])$('signup').scrollIntoView();else if(h==='plist')$('plist').scrollIntoView();else if(v==='clinics'&&h!=='clinics'){const t=$('ctabs').getBoundingClientRect().top+scrollY-document.querySelector('nav').offsetHeight;if(scrollY>t)window.scrollTo(0,t);}else window.scrollTo(0,0);};
+ if(pm&&pm[2])$('signup').scrollIntoView();else if(v==='upcoming'&&ucJump){$('uc-form').scrollIntoView();ucJump=false;}else if(h==='plist')$('plist').scrollIntoView();else if(v==='clinics'&&h!=='clinics'){const t=$('ctabs').getBoundingClientRect().top+scrollY-document.querySelector('nav').offsetHeight;if(scrollY>t)window.scrollTo(0,t);}else window.scrollTo(0,0);};
 let CT='drill';const setTab=id=>{CT=id;document.querySelectorAll('.csec').forEach(x=>x.hidden=x.id!==id);$('ctabs').querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===id));};
 addEventListener('hashchange',show);
 /* DUPR badge: set rating + profile link here */
@@ -788,6 +824,32 @@ const price=()=>rate(st.grp,st.type)*st.len/60;
 const GRP={1:'1:1 (just me)',2:'2:1 (me + 1)',3:'3:1 (me + 2)',4:'4:1 (me + 3)'};
 const TYPE={one:'Single session',pkg:'Weekly package (3 lessons paid upfront)'};
 const LEN={90:'90 minutes',120:'2 hours'};
+/* upcoming clinics: add a row per scheduled clinic; past ones hide on their own */
+const UPCOMING=[
+ {id:'adt-1228',date:'2026-12-28',start:'18:00',end:'19:30',title:'Aggressive vs. Defensive Thinking',loc:'Life Time North Shore',level:'DUPR 3.5 to 4.0',
+  sum:'Learn when to attack and when to stay patient, so you stop giving away points on the wrong ball.',
+  cover:['Reading the ball: when to speed up, when to reset','Aggressive vs. defensive dinks','Staying calm when you get attacked','Games that reward smart choices']},
+ {id:'3sd-1229',date:'2026-12-29',start:'18:00',end:'19:30',title:'Third Shot Drop and Drive',loc:'Life Time North Shore',level:'DUPR 3.5 to 4.0',
+  sum:'Get to the kitchen more often by knowing which third shot to hit and hitting it well.',
+  cover:['Third-shot drop technique and targets','When to drive instead of drop','Following a drive with a drop','Moving up through the transition zone']}];
+let ucJump=false,ucSel='';
+const ucToday=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
+const ucLive=UPCOMING.filter(c=>c.date>=ucToday);
+const ucWhen=c=>{const p=parts(c.date+'T'+c.start),e=parts(c.date+'T'+c.end);return `${dayLabel(p)}, ${clock(p.h,p.mi)}–${clock(e.h,e.mi)}`};
+const ucMins=c=>{const a=parts('2000-01-01T'+c.start),b=parts('2000-01-01T'+c.end);return (b.h*60+b.mi)-(a.h*60+a.mi)};
+const ucPickDraw=()=>{$('uc-pick').innerHTML=ucLive.map(c=>`<button type="button" data-v="${c.id}" aria-pressed="${c.id===ucSel}">${esc(c.title)} · ${DOW[parts(c.date+'T00:00').dow]} ${MON[parts(c.date+'T00:00').m-1]} ${parts(c.date+'T00:00').dd}</button>`).join('')+`<button type="button" data-v="notify" aria-pressed="${ucSel==='notify'}">Tell me about future clinics</button>`;};
+ucSel=ucLive.length?ucLive[0].id:'notify';
+$('uc-list').innerHTML=ucLive.length?ucLive.map(c=>{const p=parts(c.date+'T'+c.start);return `<article class="uc">
+ <div class="uc-top"><div class="uc-date"><small>${DOW[p.dow]}</small><b>${p.dd}</b><span>${MON[p.m-1]}</span></div><div><h3>${esc(c.title)}</h3><span class="uc-lvl">${esc(c.level)}</span></div></div>
+ <p>${esc(c.sum)}</p>
+ <div class="uc-meta"><div><small>When</small><b>${esc(ucWhen(c).split(', ')[1])}</b></div><div><small>Length</small><b>${ucMins(c)} minutes</b></div><div style="grid-column:1/-1"><small>Where</small><b>${esc(c.loc)}</b></div><div style="grid-column:1/-1"><small>Price</small><b>Pricing details texted on request</b></div></div>
+ <div><b style="font-size:15px">What we'll cover</b><ul>${c.cover.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <a class="btn b" href="#upcoming" data-uc="${c.id}">Request a spot</a>
+</article>`}).join(''):`<div class="uc-none"><h3 style="margin-top:0">No clinics on the calendar right now</h3><p style="color:var(--mute);margin:0">New clinics show up here as soon as they're scheduled. Leave your name and number below and you'll hear first.</p></div>`;
+ucPickDraw();
+$('uc-pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ucSel=b.dataset.v;ucPickDraw();});
+$('uc-list').addEventListener('click',e=>{const a=e.target.closest('[data-uc]');if(!a)return;e.preventDefault();ucSel=a.dataset.uc;ucPickDraw();$('uc-form').scrollIntoView({behavior:'smooth'});});
+simpleForm('uc-box',{gmin:2,gmax:6,extra:()=>{const c=ucLive.find(z=>z.id===ucSel);return c?{type:'Clinic sign-up: '+c.title,length:ucMins(c)+' min',slot:ucWhen(c),slot_id:c.date+'T'+c.start,location:c.loc,what:c.title+' on '+ucWhen(c)}:{type:'Clinic list: Upcoming clinics',slot:'Future clinics (notify me)',what:'news about future clinics'}}});
 const ME=[['name','f-name'],['phone','f-phone'],['level','f-level'],['goals','f-goals'],['backup','f-backup']];
 const PN=()=>[2,3,4].filter(n=>n<=st.grp).map(n=>'f-p'+n);
 const ready=()=>['f-name','f-phone','f-level','f-goals',...PN()].every(id=>$(id).value.trim())&&$('f-phone').value.replace(/\D/g,'').length>=10;
