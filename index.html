@@ -324,8 +324,8 @@ footer a{color:#fff;font-weight:600}
     <div id="sample" class="banner" hidden>Sample times shown for preview. Real openings appear here once this week's schedule is posted.</div>
     <div class="step" style="margin-top:0"><i>1</i><b>Choose your lesson type</b></div>
     <div class="ltype" id="o-type" role="group" aria-label="Lesson type">
-      <button type="button" data-v="one" aria-pressed="true"><b>Single session</b><p>A one-off lesson. Book whenever you want one.</p><small>$140 · $140 · $160 · $180 per hour</small></button>
-      <button type="button" data-v="pkg" aria-pressed="false"><b>Weekly package</b><p>Same time each week. Paid upfront, 3 lessons at a time.</p><small>$120 · $120 · $140 · $160 per hour</small></button>
+      <button type="button" data-v="one" aria-pressed="true"><b>Single session</b><p>A one-off lesson. Book whenever you want one.</p><small>$140 · $160 · $180 · $200 per hour</small></button>
+      <button type="button" data-v="pkg" aria-pressed="false"><b>Weekly package</b><p>Same time each week. Paid upfront, 3 lessons at a time.</p><small>$120 · $140 · $160 · $180 per hour</small></button>
     </div>
     <div class="step"><i>2</i><b>How many players?</b></div>
     <div class="rt" id="rt" role="group" aria-label="Players"></div>
@@ -737,7 +737,7 @@ function renderProg(k){
 
 }
 
-const qa=[['How much are private lessons?','1:1 is $140 an hour for a one-off session, or $120 an hour on a weekly package. Small groups: 2:1 $140, 3:1 $160, 4:1 $180 an hour (weekly packages $120, $140, $160). Packages are bought 3 sessions at a time. Lessons are booked in 90-minute minimums.'],['Can I bring a partner or a small group?','Yes. Choose 2:1, 3:1 or 4:1 when you request. The hourly rate covers the whole group, so splitting it lowers the cost per person.'],['Is my lesson booked when I send a request?','Not yet. I confirm every request by text once I\'ve secured a court, usually within 24 hours.'],['Do I need a membership at the facility?','It depends on the location. I\'ll let you know about any court fee or guest pass when I confirm.'],['What level do I need to be?','Privates are for every level. Clinics are grouped by level, so use the intake form if you\'re not sure which fits.']];
+const qa=[['How much are private lessons?','1:1 is $140 an hour for a one-off session, or $120 an hour on a weekly package. Each extra player adds $20 an hour: 2:1 $160, 3:1 $180, 4:1 $200 (weekly packages $140, $160, $180). Packages are bought 3 sessions at a time. Lessons are booked in 90-minute minimums.'],['Can I bring a partner or a small group?','Yes. Choose 2:1, 3:1 or 4:1 when you request. The hourly rate covers the whole group, so splitting it lowers the cost per person.'],['Is my lesson booked when I send a request?','Not yet. I confirm every request by text once I\'ve secured a court, usually within 24 hours.'],['Do I need a membership at the facility?','It depends on the location. I\'ll let you know about any court fee or guest pass when I confirm.'],['What level do I need to be?','Privates are for every level. Clinics are grouped by level, so use the intake form if you\'re not sure which fits.']];
 $('qa').innerHTML=qa.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 const pin='<svg width="22" height="22" viewBox="0 0 24 24" fill="#d9f23c" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 const LOCS=[['Life Time North Shore','North Shore'],['The Picklr Wheaton','Wheaton'],['Custom location','Upon request']];
@@ -819,7 +819,7 @@ const parts=s=>{const [d,t]=s.split('T');const [y,m,dd]=d.split('-').map(Number)
 const clock=(h,mi)=>`${(h%12)||12}:${String(mi).padStart(2,'0')} ${h<12?'AM':'PM'}`;
 const endOf=(p,min)=>{const t=p.h*60+p.mi+min;return clock(Math.floor(t/60),t%60)};
 const dayLabel=p=>`${DOW[p.dow]} ${MON[p.m-1]} ${p.dd}`;
-const RATES={one:[140,140,160,180],pkg:[120,120,140,160]};
+const RATES={one:[140,160,180,200],pkg:[120,140,160,180]};
 const rate=(g,ty)=>RATES[ty==='one'?'one':'pkg'][g-1];
 const price=()=>rate(st.grp,st.type)*st.len/60;
 const GRP={1:'1:1 (just me)',2:'2:1 (me + 1)',3:'3:1 (me + 2)',4:'4:1 (me + 3)'};
