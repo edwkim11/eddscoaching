@@ -709,6 +709,7 @@ function simpleForm(id,cfg){
   if(q('hp').value)d.website=q('hp').value;
   const g=q('go'),old=g.textContent;busy=true;g.textContent='Sending…';
   try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});const j=await r.json();if(!j.ok)throw 0;
+   window.gcCount&&window.gcCount('sent/'+({'dc-box':'drill-clinic','jr-box':'junior-clinic','pl-box':'program-list','su-box':'program-signup','uc-box':'upcoming-clinic'}[id]||'clinic-form'),true);
    q('sent').innerHTML=`<h3>Request sent!</h3><p>Thanks ${esc(d.name.split(' ')[0])}. I got your ${who==='group'?'group\'s ':''}request for <b>${esc(x.what||'')}</b>${d.slot_id?' on <b>'+esc(d.slot)+'</b>':''}. I'll text you at ${esc(d.phone)} to plan it out${who==='group'?' with your group':''}.</p>`;q('sent').hidden=false;g.textContent='Sent ✓';}
   catch(err){g.textContent=old;q('sent').innerHTML='<p>Something went wrong sending. Please try again, or text me at (224) 288-0118.</p>';q('sent').hidden=false;}
   finally{busy=false;}});
@@ -874,7 +875,7 @@ const done=(d)=>{const el=$('sent');el.innerHTML=`<h3>Request sent!</h3><p>Thank
 let busy=false;
 const send=async(slot)=>{if(busy)return;const d=pick(slot);d.players=d.group;if($('hp').value)d.website=$('hp').value;
  const g=$('go');busy=true;const old=g.textContent;g.textContent='Sending…';
- try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});const j=await r.json();if(!j.ok)throw 0;done(d);g.textContent='Sent ✓';}
+ try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});const j=await r.json();if(!j.ok)throw 0;window.gcCount&&window.gcCount('sent/private-lesson',true);done(d);g.textContent='Sent ✓';}
  catch(e){g.textContent=old;alertBox('Something went wrong sending. Please try again, or text me at (224) 288-0118.');}
  finally{busy=false;}};
 const alertBox=(m)=>{const el=$('sent');el.innerHTML=`<p>${m}</p>`;el.hidden=false;};
@@ -912,6 +913,26 @@ fetch('slots.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  const now=new Date(),pad=n=>String(n).padStart(2,'0'),nowS=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
  slots=(d.slots||[]).filter(s=>typeof s.start==='string'&&s.start>nowS);$('sample').hidden=!d.sample;render();TIMEHOOKS.forEach(f=>f());
 }).catch(()=>render());
+}
+</script>
+<script>
+/* Visitor stats (GoatCounter). Counts page views per section, where visitors came from, and button taps.
+   Never sends names, phone numbers or anything typed in a form. Set GC_CODE to the GoatCounter site code to turn it on. */
+const GC_CODE='';
+window.gcCount=function(path,event){};
+if(GC_CODE){
+ const q=[];let first=true;
+ const go=()=>{if(!window.goatcounter||!window.goatcounter.count)return;while(q.length){const v=q.shift();window.goatcounter.count(v);}};
+ window.gcCount=function(path,event){const v={path:path,title:event?path:document.title,event:!!event};
+  if(!event){if(first){first=false;}else{v.referrer='';}}q.push(v);go();};
+ const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+ s.dataset.goatcounter='https://'+GC_CODE+'.goatcounter.com/count';s.dataset.goatcounterSettings='{"no_onload":true}';
+ s.onload=go;document.head.appendChild(s);
+ const view=()=>{const h=location.hash.slice(1).replace(/[^a-z0-9-]/gi,'');window.gcCount('/'+(h||'home'));};
+ view();addEventListener('hashchange',view);
+ document.addEventListener('click',e=>{const a=e.target.closest('a.btn,nav a');if(!a)return;
+  const t=(a.childNodes[0]&&a.childNodes[0].textContent||a.textContent).trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+  if(t)window.gcCount('tap/'+t,true);},true);
 }
 </script>
 </body>
