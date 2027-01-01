@@ -807,7 +807,7 @@ const show=()=>{const h=location.hash.slice(1),pm=h.match(/^p-(45|50)(-join)?$/)
 let CT='drill';const setTab=id=>{CT=id;document.querySelectorAll('.csec').forEach(x=>x.hidden=x.id!==id);$('ctabs').querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===id));};
 addEventListener('hashchange',show);
 /* DUPR badge: set rating + profile link here */
-const DUPR={doubles:'5.5+',url:''};
+const DUPR={doubles:'5.5+',url:'https://dashboard.dupr.com/dashboard/player/5174320968'};
 [''].forEach(n=>{if(DUPR.doubles)$('dupr-d'+n).textContent=DUPR.doubles;if(DUPR.url){$('dupr'+n).href=DUPR.url;$('dupr'+n).title='See my DUPR profile';}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();const t=$(a.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth'});});
 const navH=()=>{const n=document.querySelector('nav');if(n)$('ctabs').style.top=(n.offsetHeight-1)+'px'};navH();addEventListener('resize',navH);
